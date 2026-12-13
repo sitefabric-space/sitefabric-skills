@@ -30,8 +30,11 @@ const PAGE_ROLE_MATCHERS = [
   { role: "home", routePatterns: [/^\/$/] },
   { role: "about", routePatterns: [/^\/about(\b|\/|-|$)/i, /^\/our-story/i, /^\/company/i, /^\/mission/i] },
   { role: "contact", routePatterns: [/^\/contact/i, /^\/get-in-touch/i] },
-  { role: "services", routePatterns: [/^\/services?$/i, /^\/treatments?$/i, /^\/capabilities/i, /^\/practice-areas$/i, /^\/classes/i, /^\/programs/i, /^\/features/i, /^\/solutions/i] },
   { role: "individual-service-pages", routePatterns: [/^\/services\/.+/i, /^\/treatments\/.+/i, /^\/practice-areas\/.+/i, /^\/solutions\/.+/i] },
+  { role: "services", routePatterns: [/^\/services?$/i, /^\/treatments?$/i, /^\/capabilities/i, /^\/practice-areas$/i, /^\/classes/i, /^\/programs/i, /^\/features/i, /^\/solutions$/i] },
+  { role: "integrations", routePatterns: [/^\/integrations(\b|\/|-|$)/i] },
+  { role: "changelog", routePatterns: [/^\/changelog(\b|\/|-|$)/i, /^\/releases(\b|\/|-|$)/i] },
+  { role: "status", routePatterns: [/^\/status(\b|\/|-|$)/i] },
   { role: "products", routePatterns: [/^\/shop/i, /^\/products?/i, /^\/catalog/i, /^\/store/i] },
   { role: "pricing", routePatterns: [/^\/pricing/i, /^\/rates/i, /^\/fees/i, /^\/plans/i, /^\/packages/i, /^\/memberships/i] },
   { role: "booking", routePatterns: [/^\/book/i, /^\/appointments/i, /^\/reservations/i, /^\/schedule/i, /^\/free-trial/i, /^\/demo/i] },
@@ -47,10 +50,10 @@ const PAGE_ROLE_MATCHERS = [
   { role: "resources", routePatterns: [/^\/resources/i, /^\/docs/i, /^\/documentation/i, /^\/guides/i] },
   { role: "careers", routePatterns: [/^\/careers?/i, /^\/jobs/i] },
   { role: "support", routePatterns: [/^\/support/i, /^\/help/i, /^\/tracking/i] },
-  { role: "privacy-policy", routePatterns: [/^\/privacy/i] },
-  { role: "terms-and-conditions", routePatterns: [/^\/terms/i] },
-  { role: "shipping-policy", routePatterns: [/^\/shipping/i] },
-  { role: "returns-and-refunds", routePatterns: [/^\/returns/i, /^\/refund/i] },
+  { role: "privacy-policy", routePatterns: [/(^|\/)privacy/i] },
+  { role: "terms-and-conditions", routePatterns: [/(^|\/)terms/i] },
+  { role: "shipping-policy", routePatterns: [/(^|\/)shipping/i] },
+  { role: "returns-and-refunds", routePatterns: [/(^|\/)returns/i, /(^|\/)refund/i] },
   { role: "security", routePatterns: [/^\/security/i, /^\/compliance/i, /^\/trust/i] },
   { role: "industries-served", routePatterns: [/^\/industries/i, /^\/sectors/i] },
   { role: "thank-you", routePatterns: [/^\/thank-you/i, /^\/thanks/i] },
@@ -65,6 +68,8 @@ const CANONICAL_PAGE_ALIASES = {
   "features-or-product": "services",
   "solutions-or-use-cases": "individual-service-pages",
   "documentation-or-help": "resources",
+  "customers-or-case-studies": "reviews",
+  "book-a-demo": "booking",
   "network-coverage": "service-areas",
   "pricing-and-rates": "pricing",
   "pricing-or-rates": "pricing",
@@ -285,6 +290,60 @@ function detectInPageCoverage(pages) {
   return covered;
 }
 
+function resolveLocalImportFile(absDir, fromFile, specifier) {
+  let base = null;
+  if (specifier.startsWith("@/")) {
+    const rel = specifier.slice(2);
+    const direct = path.join(absDir, rel);
+    const inSrc = path.join(absDir, "src", rel);
+    base = fs.existsSync(path.dirname(direct)) ? direct : inSrc;
+  } else if (specifier.startsWith("./") || specifier.startsWith("../")) {
+    base = path.resolve(path.dirname(fromFile), specifier);
+  } else {
+    return null;
+  }
+
+  const candidates = [
+    base,
+    `${base}.tsx`,
+    `${base}.ts`,
+    `${base}.jsx`,
+    `${base}.js`,
+    path.join(base, "index.tsx"),
+    path.join(base, "index.ts"),
+    path.join(base, "index.jsx"),
+    path.join(base, "index.js")
+  ];
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function collectImportedComponentSource(absDir, pageFilePath, raw) {
+  const chunks = [];
+  const seen = new Set();
+  const importRegex = /import\s+[\s\S]*?\s+from\s+["']([^"']+)["']/g;
+  let match;
+  while ((match = importRegex.exec(raw)) !== null) {
+    const spec = match[1];
+    if (!spec.startsWith("@/") && !spec.startsWith("./") && !spec.startsWith("../")) continue;
+    const resolved = resolveLocalImportFile(absDir, pageFilePath, spec);
+    if (!resolved || seen.has(resolved)) continue;
+    if (!/\.(tsx?|jsx?)$/i.test(resolved)) continue;
+    seen.add(resolved);
+    try {
+      chunks.push(fs.readFileSync(resolved, "utf8"));
+    } catch {
+      // Ignore unreadable component files
+    }
+  }
+  return chunks.join("\n");
+}
+
 export function discoverProject(projectDir, options = {}) {
   const reportProgress = typeof options.onProgress === "function" ? options.onProgress : () => {};
   const absDir = path.resolve(projectDir);
@@ -344,21 +403,24 @@ export function discoverProject(projectDir, options = {}) {
 
   const enrichedPages = pages.map((p) => {
     const raw = fs.readFileSync(p.filePath, "utf8");
+    const importedSource = collectImportedComponentSource(absDir, p.filePath, raw);
+    const combinedRaw = importedSource ? `${raw}\n${importedSource}` : raw;
     const plainText = stripMarkupToText(raw);
+    const combinedPlainText = importedSource ? `${plainText} ${stripMarkupToText(importedSource)}` : plainText;
     const headings = extractHeadings(raw);
-    const internalLinks = extractInternalLinks(raw);
+    const internalLinks = extractInternalLinks(combinedRaw);
     const title = extractTitle(raw);
     const metaDescription = extractMetaDescription(raw);
     const placeholders = PLACEHOLDER_PATTERNS.filter((re) => re.test(plainText)).map((re) => re.source);
-    const hasForm = /<form\b|SiteFabricForm/i.test(raw);
-    const hasPhone = /(\+?\d[\d\s()-]{7,}\d|tel:)/i.test(raw);
-    const hasEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(raw);
-    const hasSchemaJsonLd = /application\/ld\+json/i.test(raw);
-    const hasHours = /\b(mon|monday|hours|open|24\/7|am|pm)\b/i.test(plainText);
-    const hasResponseExpectation = /\b(within\s+\d+|business\s+hours|same\s+day|reply\s+within|respond\s+within)\b/i.test(plainText);
-    const hasPrivacyNotice = /\bprivacy\b/i.test(plainText);
-    const hasValidation = /\brequired\b|aria-invalid|error/i.test(raw);
-    const hasConfirmation = /\bthank you|submitted|confirmation|we received\b/i.test(plainText);
+    const hasForm = /<form\b|SiteFabricForm/i.test(combinedRaw);
+    const hasPhone = /(\+?\d[\d\s()-]{7,}\d|tel:)/i.test(combinedRaw);
+    const hasEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(combinedRaw);
+    const hasSchemaJsonLd = /application\/ld\+json/i.test(combinedRaw);
+    const hasHours = /\b(mon|monday|hours|open|24\/7|am|pm)\b/i.test(combinedPlainText);
+    const hasResponseExpectation = /\b(within\s+\d+|business\s+hours|business\s+day|same\s+day|reply\s+within|respond\s+within|response\s+time)\b/i.test(combinedPlainText);
+    const hasPrivacyNotice = /\bprivacy\b/i.test(combinedPlainText);
+    const hasValidation = /\brequired\b|aria-invalid|error/i.test(combinedRaw);
+    const hasConfirmation = /\bthank you|submitted|confirmation|we received|inquiry received\b/i.test(combinedRaw);
     const contentHash = crypto
       .createHash("sha256")
       .update(plainText.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())
@@ -574,6 +636,16 @@ export function discoverProject(projectDir, options = {}) {
   // Evaluate expected pages vs existing pages
   const existingRoles = new Set(enrichedPages.map((p) => p.role));
   const inPageCoverage = detectInPageCoverage(enrichedPages);
+
+  // Detect external documentation link in shared layout / navigation
+  const hasExternalDocsLink =
+    /\bDOCS_URL\b/i.test(sharedSource) ||
+    /https?:\/\/docs\./i.test(sharedSource) ||
+    /href=["']https?:\/\/[^"']*\/docs\b/i.test(sharedSource);
+  if (hasExternalDocsLink && !inPageCoverage.has("resources")) {
+    inPageCoverage.set("resources", "external:docs");
+    inPageCoverage.set("documentation-or-help", "external:docs");
+  }
 
   function resolvePageAvailability(expectedPage) {
     const canonical = CANONICAL_PAGE_ALIASES[expectedPage] ?? expectedPage;

@@ -94,3 +94,4 @@ Before presenting results to the user, verify:
 1. All 14 report files exist under `reports/website-completeness/{timestamp}/`.
 2. Score breakdown, verification coverage, and critical issues are reported separately.
 3. Covered-in-parent sections were respected so unnecessary standalone pages are not recommended.
+4. Present a traffic-light status table (🟢 PASS, 🟡 PARTIAL, 🔴 FAIL, ⚪ UNVERIFIED), a prioritized **Action Required** list (`P0`–`P3`), and an **Approval Requirements** checklist before making any code or content edits.

@@ -292,3 +292,89 @@ test("9. Favicon and social link preview (Open Graph & Twitter Card) checks dete
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("10. Nested legal routes, imported form components, SaaS roles, and traffic-light report sections", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-nested-legal-form-"));
+  const siteDir = path.join(tmpDir, "saas-next-app");
+  const outRoot = path.join(tmpDir, "out");
+
+  try {
+    fs.mkdirSync(path.join(siteDir, "app/legal/privacy"), { recursive: true });
+    fs.mkdirSync(path.join(siteDir, "app/legal/terms"), { recursive: true });
+    fs.mkdirSync(path.join(siteDir, "app/solutions/agencies"), { recursive: true });
+    fs.mkdirSync(path.join(siteDir, "app/integrations"), { recursive: true });
+    fs.mkdirSync(path.join(siteDir, "app/contact"), { recursive: true });
+    fs.mkdirSync(path.join(siteDir, "components"), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(siteDir, "components/ContactForm.tsx"),
+      `export function ContactForm() {
+        return <form><input required aria-invalid="false" /><p>Thank you, inquiry received.</p></form>;
+      }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(siteDir, "app/page.tsx"),
+      `export const metadata = { title: "Cloud SaaS", description: "Subscription cloud software platform." };
+       export default function Home() { return <main><h1>Cloud SaaS</h1><p>Subscription cloud software for teams.</p></main>; }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(siteDir, "app/legal/privacy/page.tsx"),
+      `export const metadata = { title: "Privacy Policy", description: "How we protect data." };
+       export default function Privacy() { return <main><h1>Privacy Policy</h1><p>Detailed privacy policy covering user data and cookies.</p></main>; }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(siteDir, "app/legal/terms/page.tsx"),
+      `export const metadata = { title: "Terms of Service", description: "Platform terms." };
+       export default function Terms() { return <main><h1>Terms of Service</h1><p>Detailed terms of service governing platform usage.</p></main>; }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(siteDir, "app/solutions/agencies/page.tsx"),
+      `export const metadata = { title: "For Agencies", description: "Multi-client agency solution." };
+       export default function Agencies() { return <main><h1>For Agencies</h1><p>Manage multiple client websites from one workspace.</p></main>; }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(siteDir, "app/integrations/page.tsx"),
+      `export const metadata = { title: "Integrations", description: "SDK, CLI, and webhooks." };
+       export default function Integrations() { return <main><h1>Integrations</h1><p>Connect Next.js, webhooks, and Stripe billing.</p></main>; }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(siteDir, "app/contact/page.tsx"),
+      `import { ContactForm } from "@/components/ContactForm";
+       export const metadata = { title: "Contact", description: "Reach our support team." };
+       export default function Contact() {
+         return <main><h1>Contact</h1><p>Email info@example.com. Hours Monday 9am-5pm. We respond within 1 business day. See privacy policy.</p><ContactForm /></main>;
+       }`,
+      "utf8"
+    );
+
+    const disc = discoverProject(siteDir);
+    const privacy = disc.existingPages.find((p) => p.route === "/legal/privacy");
+    const terms = disc.existingPages.find((p) => p.route === "/legal/terms");
+    const agencies = disc.existingPages.find((p) => p.route === "/solutions/agencies");
+    const integrations = disc.existingPages.find((p) => p.route === "/integrations");
+    const contact = disc.existingPages.find((p) => p.route === "/contact");
+
+    assert.equal(privacy?.role, "privacy-policy");
+    assert.equal(terms?.role, "terms-and-conditions");
+    assert.equal(agencies?.role, "individual-service-pages");
+    assert.equal(integrations?.role, "integrations");
+    assert.equal(contact?.hasForm, true);
+    assert.equal(contact?.hasValidation, true);
+    assert.equal(contact?.hasConfirmation, true);
+
+    const run = generateAuditReport(disc, { timestamp: "2026-12-14T00-02-01", outputRoot: outRoot });
+    const execMd = fs.readFileSync(path.join(run.reportDir, "executive-summary.md"), "utf8");
+    assert.ok(execMd.includes("🟢 PASS"), "Expected green PASS dot in executive-summary.md");
+    assert.ok(execMd.includes("## Detailed Check-by-Check Status"), "Expected detailed status table");
+    assert.ok(execMd.includes("## Action Required"), "Expected Action Required section");
+    assert.ok(execMd.includes("## Approval Requirements"), "Expected Approval Requirements section");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

@@ -580,18 +580,76 @@ export function generateAuditReport(discovery, options = {}) {
     coveredInParent: discovery.missingPages.coveredInParent
   };
 
+  const statusBadge = (status) => {
+    switch (status) {
+      case "PASS":
+        return "🟢 PASS";
+      case "PARTIAL":
+        return "🟡 PARTIAL";
+      case "FAIL":
+        return "🔴 FAIL";
+      case "UNVERIFIED":
+        return "⚪ UNVERIFIED";
+      default:
+        return "➖ N/A";
+    }
+  };
+
+  const findingById = new Map(findings.map((f) => [f.id, f]));
+  const detailedStatusTable = [
+    `| Status | Category | Check ID | Check / Finding | Evidence / Action |`,
+    `| :---: | --- | --- | --- | --- |`,
+    ...checks.map((c) => {
+      const f = findingById.get(c.id);
+      const detail = f
+        ? `${f.evidence ? `${f.evidence} — ` : ""}${f.recommendation}`
+        : "Verified passing";
+      return `| ${statusBadge(c.status)} | ${c.category} | \`${c.id}\` | ${c.title} | ${detail.replace(/\|/g, "\\|")} |`;
+    })
+  ].join("\n");
+
   const scoreTable = renderScoreTable(scoreBreakdown);
   const criticalMd =
     scoreBreakdown.criticalIssues.length === 0
       ? "None detected."
       : scoreBreakdown.criticalIssues.map((c) => `- **\`${c.id}\`**: ${c.title} (${c.category})`).join("\n");
-  const topActionsMd =
+  const actionRequiredTable =
     priorityActions.actions.length === 0
-      ? "No pending actions."
-      : priorityActions.actions
-          .slice(0, 8)
-          .map((a) => `- **[${a.priority}] \`${a.findingId}\`**: ${a.title} — ${a.recommendation}`)
-          .join("\n");
+      ? "No pending actions — all verified checks passed."
+      : [
+          `| Priority | Finding ID | Action Required | Impact | Effort |`,
+          `| :---: | --- | --- | :---: | :---: |`,
+          ...priorityActions.actions.map(
+            (a) =>
+              `| **${a.priority}** | \`${a.findingId}\` | ${a.title} — ${a.recommendation.replace(/\|/g, "\\|")} | ${a.impact} | ${a.effort} |`
+          )
+        ].join("\n");
+
+  const approvalChecklistItems = [];
+  if (priorityActions.actions.some((a) => a.priority === "P0")) {
+    approvalChecklistItems.push(
+      "- [ ] **Approve P0 Critical Fixes**: Confirm creating or updating critical pages/policies and form endpoints before modifying source files."
+    );
+  }
+  if (priorityActions.actions.some((a) => a.priority === "P1")) {
+    approvalChecklistItems.push(
+      "- [ ] **Approve P1 High-Impact Pages & Conversion Changes**: Confirm which missing SaaS/category pages and lead-capture integrations should be added now."
+    );
+  }
+  if (priorityActions.actions.some((a) => a.priority === "P2")) {
+    approvalChecklistItems.push(
+      "- [ ] **Approve P2 Polish & Contact/SEO Updates**: Confirm business contact details (e.g., phone number, hours, SLA) and metadata updates."
+    );
+  }
+  if (findings.some((f) => f.id === "SF-AUD-COMPETITOR-BENCHMARK")) {
+    approvalChecklistItems.push(
+      "- [ ] **Provide Competitor URLs (Optional P3)**: Supply 2–3 competitor URLs if you want live competitor gap verification."
+    );
+  }
+  const approvalMd =
+    approvalChecklistItems.length === 0
+      ? "No further approvals required — all verified checks passed."
+      : approvalChecklistItems.join("\n");
 
   const execSummaryMd = [
     `# Executive Summary — Website Completeness Audit`,
@@ -602,18 +660,27 @@ export function generateAuditReport(discovery, options = {}) {
     `- **Generated At**: ${generatedAt}`,
     `- **Overall Score**: **${scoreBreakdown.totalScore} / ${scoreBreakdown.maxPossibleScore}**`,
     `- **Verification Coverage**: **${scoreBreakdown.verificationCoverage.percentage}%** (${scoreBreakdown.verificationCoverage.verifiedChecks}/${scoreBreakdown.verificationCoverage.applicableChecks} applicable checks verified; ${scoreBreakdown.verificationCoverage.unverifiedChecks} unverified)`,
+    `- **Status Counts**: 🟢 PASS (${scoreBreakdown.counts.PASS}) · 🟡 PARTIAL (${scoreBreakdown.counts.PARTIAL}) · 🔴 FAIL (${scoreBreakdown.counts.FAIL}) · ⚪ UNVERIFIED (${scoreBreakdown.counts.UNVERIFIED})`,
     ``,
     `## Score Breakdown`,
     ``,
     scoreTable,
     ``,
+    `## Detailed Check-by-Check Status`,
+    ``,
+    detailedStatusTable,
+    ``,
     `## Critical Issues`,
     ``,
     criticalMd,
     ``,
-    `## Top Priority Actions`,
+    `## Action Required`,
     ``,
-    topActionsMd,
+    actionRequiredTable,
+    ``,
+    `## Approval Requirements`,
+    ``,
+    approvalMd,
     ``
   ].join("\n");
 
@@ -624,28 +691,35 @@ export function generateAuditReport(discovery, options = {}) {
     `- **Category**: ${discovery.businessProfile.categoryName} (\`${discovery.businessProfile.categoryId}\`)`,
     `- **Overall Score**: **${scoreBreakdown.totalScore} / ${scoreBreakdown.maxPossibleScore}**`,
     `- **Verification Coverage**: **${scoreBreakdown.verificationCoverage.percentage}%**`,
+    `- **Status Counts**: 🟢 PASS (${scoreBreakdown.counts.PASS}) · 🟡 PARTIAL (${scoreBreakdown.counts.PARTIAL}) · 🔴 FAIL (${scoreBreakdown.counts.FAIL}) · ⚪ UNVERIFIED (${scoreBreakdown.counts.UNVERIFIED})`,
     ``,
     `## 1. Score Breakdown`,
     ``,
     scoreTable,
     ``,
-    `## 2. Missing Essential Pages`,
+    `## 2. Detailed Check-by-Check Status`,
+    ``,
+    detailedStatusTable,
+    ``,
+    `## 3. Missing Essential Pages`,
     ``,
     discovery.missingPages.essential.length === 0
       ? "All essential pages are present or covered in parent pages."
       : discovery.missingPages.essential.map((p) => `- \`/${p}\``).join("\n"),
     ``,
-    `## 3. Incomplete Pages`,
+    `## 4. Incomplete Pages`,
     ``,
     discovery.incompletePages.length === 0
       ? "No incomplete pages flagged."
       : discovery.incompletePages.map((p) => `- \`${p.route}\`: ${p.issues.join("; ")}`).join("\n"),
     ``,
-    `## 4. Findings`,
+    `## 5. Action Required`,
     ``,
-    findings.length === 0
-      ? "No issues detected."
-      : findings.map((f) => `- **\`${f.id}\`** (${f.severity}, ${f.status}): ${f.title} — ${f.recommendation}`).join("\n"),
+    actionRequiredTable,
+    ``,
+    `## 6. Approval Requirements`,
+    ``,
+    approvalMd,
     ``
   ].join("\n");
 
