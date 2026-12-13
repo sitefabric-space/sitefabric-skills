@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sitefabric.space/schemas/website-completeness-report.schema.json",
+  "title": "SiteFabric Website Completeness Report",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "auditId",
+    "generatedAt",
+    "mode",
+    "executionModes",
+    "target",
+    "businessProfile",
+    "scoreBreakdown",
+    "summary",
+    "findings"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "auditId": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string" },
+    "executionModes": {
+      "type": "object",
+      "required": ["standalone", "mcpConnected", "cliConnected"],
+      "properties": {
+        "standalone": { "type": "boolean" },
+        "mcpConnected": { "type": "boolean" },
+        "cliConnected": { "type": "boolean" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["name", "sourceType"],
+      "properties": {
+        "name": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["local-project", "url", "hybrid"] },
+        "websiteKey": { "type": "string" },
+        "domain": { "type": "string" }
+      }
+    },
+    "businessProfile": { "type": "object" },
+    "scoreBreakdown": { "type": "object" },
+    "summary": {
+      "type": "object",
+      "required": ["existingPageCount", "expectedEssentialCount", "missingEssentialCount", "incompletePageCount", "criticalIssueCount"],
+      "properties": {
+        "existingPageCount": { "type": "integer", "minimum": 0 },
+        "expectedEssentialCount": { "type": "integer", "minimum": 0 },
+        "missingEssentialCount": { "type": "integer", "minimum": 0 },
+        "incompletePageCount": { "type": "integer", "minimum": 0 },
+        "criticalIssueCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": { "type": "array", "items": { "type": "object" } }
+  }
+}

@@ -1,0 +1,36 @@
+name: Validate SiteFabric Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Skills, Schemas & Tests (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Validate skills and JSON schemas
+        run: npm run validate
+
+      - name: Verify catalog.json is up to date
+        run: npm run catalog -- --check
+
+      - name: Run automated test suite
+        run: npm test

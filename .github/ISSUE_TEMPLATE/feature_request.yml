@@ -1,0 +1,25 @@
+name: Feature Request
+description: Suggest an improvement to an existing skill, business category registry, or documentation.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Target Skill or Area
+      placeholder: e.g., sitefabric-website-audit business registry, scoring engine, docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: Explain what you are trying to accomplish and what is missing today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how this should work while preserving standalone compatibility and progressive disclosure.
+    validations:
+      required: true

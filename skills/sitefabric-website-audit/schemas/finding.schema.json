@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sitefabric.space/schemas/finding.schema.json",
+  "title": "SiteFabric Audit Finding",
+  "type": "object",
+  "required": ["id", "category", "severity", "status", "title", "description", "recommendation"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^SF-AUD-[A-Z0-9-]+$" },
+    "category": { "type": "string" },
+    "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "status": { "type": "string", "enum": ["PASS", "PARTIAL", "FAIL", "NOT_APPLICABLE", "UNVERIFIED"] },
+    "title": { "type": "string", "minLength": 3 },
+    "description": { "type": "string", "minLength": 5 },
+    "affectedPaths": { "type": "array", "items": { "type": "string" } },
+    "evidence": { "type": "string" },
+    "recommendation": { "type": "string", "minLength": 5 },
+    "verified": { "type": "boolean" }
+  }
+}

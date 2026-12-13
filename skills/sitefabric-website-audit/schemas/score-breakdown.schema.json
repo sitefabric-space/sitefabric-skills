@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sitefabric.space/schemas/score-breakdown.schema.json",
+  "title": "SiteFabric Audit Score Breakdown",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "totalScore",
+    "maxPossibleScore",
+    "verificationCoverage",
+    "counts",
+    "categories",
+    "criticalIssues"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "totalScore": { "type": "number", "minimum": 0, "maximum": 100 },
+    "maxPossibleScore": { "type": "number", "minimum": 0, "maximum": 100 },
+    "verificationCoverage": {
+      "type": "object",
+      "required": ["verifiedChecks", "applicableChecks", "unverifiedChecks", "percentage"],
+      "properties": {
+        "verifiedChecks": { "type": "integer", "minimum": 0 },
+        "applicableChecks": { "type": "integer", "minimum": 0 },
+        "unverifiedChecks": { "type": "integer", "minimum": 0 },
+        "percentage": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["PASS", "PARTIAL", "FAIL", "NOT_APPLICABLE", "UNVERIFIED"],
+      "properties": {
+        "PASS": { "type": "integer", "minimum": 0 },
+        "PARTIAL": { "type": "integer", "minimum": 0 },
+        "FAIL": { "type": "integer", "minimum": 0 },
+        "NOT_APPLICABLE": { "type": "integer", "minimum": 0 },
+        "UNVERIFIED": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "weight", "earnedPoints", "applicableChecks", "verifiedChecks"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0 },
+          "earnedPoints": { "type": "number", "minimum": 0 },
+          "applicableChecks": { "type": "integer", "minimum": 0 },
+          "verifiedChecks": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "criticalIssues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "category", "severity"]
+      }
+    }
+  }
+}

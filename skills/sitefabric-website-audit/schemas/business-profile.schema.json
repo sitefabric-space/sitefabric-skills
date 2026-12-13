@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sitefabric.space/schemas/business-profile.schema.json",
+  "title": "SiteFabric Business Profile",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "businessName",
+    "industry",
+    "categoryId",
+    "categoryName",
+    "categorySource",
+    "businessModel",
+    "products",
+    "services",
+    "targetAudience",
+    "geography",
+    "languages",
+    "currency",
+    "conversionObjectives",
+    "customerJourney"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "businessName": { "type": "string", "minLength": 1 },
+    "industry": { "type": "string", "minLength": 1 },
+    "categoryId": { "type": "string", "minLength": 1 },
+    "categoryName": { "type": "string", "minLength": 1 },
+    "subcategory": { "type": "string" },
+    "categorySource": { "type": "string", "enum": ["registry", "dynamic"] },
+    "businessModel": { "type": "string" },
+    "products": { "type": "array", "items": { "type": "string" } },
+    "services": { "type": "array", "items": { "type": "string" } },
+    "targetAudience": { "type": "array", "items": { "type": "string" } },
+    "geography": {
+      "type": "object",
+      "required": ["country", "cities", "serviceAreas"],
+      "properties": {
+        "country": { "type": "string" },
+        "cities": { "type": "array", "items": { "type": "string" } },
+        "serviceAreas": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "languages": { "type": "array", "items": { "type": "string" } },
+    "currency": { "type": "string" },
+    "conversionObjectives": { "type": "array", "items": { "type": "string" } },
+    "customerJourney": { "type": "array", "items": { "type": "string" } }
+  }
+}

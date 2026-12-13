@@ -1,0 +1,32 @@
+name: New Skill Proposal
+description: Propose a new official sitefabric-* AI agent skill.
+labels: ["new-skill"]
+body:
+  - type: input
+    id: skill_name
+    attributes:
+      label: Proposed Skill Name
+      description: Must be lowercase kebab-case prefixed with `sitefabric-`.
+      placeholder: e.g., sitefabric-local-seo
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose & Activation Triggers
+      description: What problem does this skill solve and when should an agent activate it?
+    validations:
+      required: true
+  - type: textarea
+    id: modes
+    attributes:
+      label: Execution Modes (Standalone / MCP / CLI)
+      description: Explain how the skill works standalone (Mode A) and how optional MCP/CLI integrations enhance it.
+    validations:
+      required: true
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Expected Inputs, Outputs & Validation Criteria
+    validations:
+      required: true

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sitefabric.space/schemas/business-categories.schema.json",
+  "title": "SiteFabric Business Categories Registry",
+  "type": "object",
+  "required": ["schemaVersion", "updatedAt", "dynamicFallbackPolicy", "categories"],
+  "properties": {
+    "schemaVersion": { "type": "string", "minLength": 1 },
+    "updatedAt": { "type": "string", "minLength": 1 },
+    "dynamicFallbackPolicy": {
+      "type": "object",
+      "required": ["description", "baselineEssentialPages", "baselineRecommendedPages"],
+      "properties": {
+        "description": { "type": "string" },
+        "baselineEssentialPages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "baselineRecommendedPages": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "industryGroup",
+          "businessModel",
+          "keywords",
+          "essentialPages",
+          "recommendedPages",
+          "conditionalPages",
+          "optionalPages",
+          "requiredPageSections",
+          "customerExpectations",
+          "conversionRequirements",
+          "trustRequirements",
+          "industryContentRequirements"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 2 },
+          "industryGroup": { "type": "string", "minLength": 2 },
+          "businessModel": { "type": "string", "minLength": 2 },
+          "keywords": { "type": "array", "items": { "type": "string" }, "minItems": 3 },
+          "essentialPages": { "type": "array", "items": { "type": "string" }, "minItems": 4 },
+          "recommendedPages": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+          "conditionalPages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "optionalPages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "requiredPageSections": {
+            "type": "object",
+            "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 2 }
+          },
+          "customerExpectations": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+          "conversionRequirements": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+          "trustRequirements": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+          "industryContentRequirements": { "type": "array", "items": { "type": "string" }, "minItems": 2 }
+        }
+      }
+    }
+  }
+}

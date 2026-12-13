@@ -1,0 +1,39 @@
+{
+  "name": "@sitefabric/skills",
+  "version": "1.0.0",
+  "description": "Official AI agent skills for SiteFabric. Intelligent website creation, content management, SEO optimization, website auditing and digital operations automation.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sitefabric.space",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sitefabric-space/sitefabric-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sitefabric-space/sitefabric-skills/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "cursor",
+    "mcp",
+    "sitefabric",
+    "seo",
+    "website-audit",
+    "content-marketing",
+    "automation"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "validate": "npm run validate:skills && npm run validate:schemas",
+    "validate:skills": "node scripts/validate-skills.mjs",
+    "validate:schemas": "node scripts/validate-schemas.mjs",
+    "catalog": "node scripts/generate-catalog.mjs",
+    "test": "node scripts/test-skills.mjs"
+  }
+}

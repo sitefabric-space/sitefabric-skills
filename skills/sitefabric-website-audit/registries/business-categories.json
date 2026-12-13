@@ -1,0 +1,3556 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-14",
+  "dynamicFallbackPolicy": {
+    "description": "When a business does not closely match any of the 40 built-in categories, dynamically synthesize expected pages from business model, conversion objectives, geography, and regulatory context using these baseline pages as a starting point.",
+    "baselineEssentialPages": [
+      "home",
+      "about",
+      "services-or-products",
+      "contact",
+      "privacy-policy",
+      "terms-and-conditions"
+    ],
+    "baselineRecommendedPages": [
+      "pricing-or-quote",
+      "faqs",
+      "reviews",
+      "how-it-works",
+      "404"
+    ]
+  },
+  "categories": [
+    {
+      "id": "house-cleaning",
+      "name": "House Cleaning",
+      "industryGroup": "Home Services",
+      "businessModel": "Local B2C Recurring & One-Off Service",
+      "keywords": [
+        "house cleaning",
+        "home cleaning",
+        "domestic cleaning",
+        "end of lease",
+        "bond cleaning",
+        "maid service",
+        "deep cleaning",
+        "spring clean"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "pricing",
+        "booking",
+        "service-areas",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "reviews",
+        "how-it-works",
+        "get-a-quote",
+        "checklist",
+        "blog",
+        "cancellation-policy"
+      ],
+      "conditionalPages": [
+        "locations",
+        "careers",
+        "commercial-cleaning"
+      ],
+      "optionalPages": [
+        "gift-cards",
+        "gallery",
+        "eco-friendly-products"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "hero-value-proposition",
+          "core-cleaning-services",
+          "service-area-coverage",
+          "pricing-or-instant-quote-cta",
+          "verified-reviews",
+          "trust-badges-insured-police-checked"
+        ],
+        "services": [
+          "inclusions-checklist",
+          "exclusions-list",
+          "pricing-tiers-or-guide",
+          "booking-cta"
+        ],
+        "contact": [
+          "contact-form",
+          "phone-number",
+          "email-address",
+          "business-hours",
+          "service-coverage",
+          "response-expectations",
+          "privacy-notice"
+        ]
+      },
+      "customerExpectations": [
+        "Room-by-room cleaning checklist",
+        "Clear inclusions and exclusions (e.g., ovens, windows, carpets)",
+        "Upfront pricing or bedroom/bathroom estimate",
+        "Police-checked and insured cleaners"
+      ],
+      "conversionRequirements": [
+        "Online booking or instant quote calculator",
+        "Click-to-call phone number",
+        "Recurring vs. one-off service selector"
+      ],
+      "trustRequirements": [
+        "Public liability insurance details",
+        "Background/police-check verification",
+        "Satisfaction or bond-back guarantee terms",
+        "Verified local customer reviews"
+      ],
+      "industryContentRequirements": [
+        "Detailed checklists for regular, deep, and end-of-lease cleans",
+        "Suburb and service-area coverage clarity",
+        "Cancellation, rescheduling, and access policies"
+      ]
+    },
+    {
+      "id": "commercial-cleaning",
+      "name": "Commercial Cleaning",
+      "industryGroup": "Facility Services",
+      "businessModel": "B2B Contract Service",
+      "keywords": [
+        "commercial cleaning",
+        "office cleaning",
+        "janitorial",
+        "strata cleaning",
+        "warehouse cleaning",
+        "medical centre cleaning",
+        "facility cleaning"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "industries-served",
+        "get-a-quote",
+        "about",
+        "contact",
+        "service-areas",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "case-studies",
+        "certifications-and-compliance",
+        "reviews",
+        "faqs",
+        "how-it-works"
+      ],
+      "conditionalPages": [
+        "locations",
+        "careers",
+        "blog"
+      ],
+      "optionalPages": [
+        "sustainability",
+        "equipment-and-standards",
+        "resources"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "b2b-value-proposition",
+          "sectors-served",
+          "compliance-and-safety-credentials",
+          "site-walkthrough-cta",
+          "client-logos-or-testimonials"
+        ],
+        "services": [
+          "scope-of-works",
+          "after-hours-scheduling",
+          "quality-assurance-process",
+          "proposal-cta"
+        ],
+        "contact": [
+          "commercial-quote-form",
+          "phone-number",
+          "email-address",
+          "business-hours",
+          "service-coverage",
+          "response-sla"
+        ]
+      },
+      "customerExpectations": [
+        "Industry-specific compliance (OHS/WHS, medical/food-grade)",
+        "After-hours and flexible frequency options",
+        "Dedicated account management",
+        "Custom site inspection and proposal process"
+      ],
+      "conversionRequirements": [
+        "Request site audit / commercial proposal form",
+        "Direct B2B phone and email",
+        "Facility size and frequency fields"
+      ],
+      "trustRequirements": [
+        "ISO or WHS safety certifications",
+        "Public liability and workers compensation coverage",
+        "Security-cleared staff",
+        "Commercial client testimonials"
+      ],
+      "industryContentRequirements": [
+        "Sector-specific pages (offices, medical, retail, strata, industrial)",
+        "Quality inspection and reporting protocols",
+        "Green cleaning and chemical safety standards"
+      ]
+    },
+    {
+      "id": "car-detailing",
+      "name": "Car Detailing",
+      "industryGroup": "Automotive Services",
+      "businessModel": "Local B2C / Mobile & Studio Service",
+      "keywords": [
+        "car detailing",
+        "auto detailing",
+        "ceramic coating",
+        "paint correction",
+        "mobile detailing",
+        "interior detailing",
+        "ppf",
+        "paint protection"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "pricing",
+        "booking",
+        "gallery",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "service-areas",
+        "reviews",
+        "ceramic-coating",
+        "paint-correction",
+        "how-it-works"
+      ],
+      "conditionalPages": [
+        "locations",
+        "fleet-detailing",
+        "gift-vouchers"
+      ],
+      "optionalPages": [
+        "blog",
+        "care-guides",
+        "careers"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "hero-with-before-after-visuals",
+          "detailing-packages",
+          "ceramic-and-correction-highlights",
+          "booking-cta",
+          "customer-reviews"
+        ],
+        "pricing": [
+          "vehicle-size-pricing-tiers",
+          "package-comparison-table",
+          "add-ons-list",
+          "duration-estimates"
+        ],
+        "gallery": [
+          "before-and-after-photos",
+          "vehicle-types",
+          "service-labels"
+        ]
+      },
+      "customerExpectations": [
+        "Clear package comparison (interior, exterior, full detail, ceramic)",
+        "Pricing by vehicle size (hatch, sedan, SUV, 4WD)",
+        "Before-and-after visual proof",
+        "Mobile vs. workshop drop-off clarity"
+      ],
+      "conversionRequirements": [
+        "Package booking or quote form with vehicle type",
+        "Phone and SMS/quick inquiry option",
+        "Transparent turnaround time"
+      ],
+      "trustRequirements": [
+        "Accredited ceramic coating brand certifications",
+        "Insured vehicle care and studio security",
+        "Authentic before-and-after gallery",
+        "Verified customer reviews"
+      ],
+      "industryContentRequirements": [
+        "Paint correction stage explanations",
+        "Ceramic coating warranty and maintenance instructions",
+        "Mobile water/power requirements if mobile"
+      ]
+    },
+    {
+      "id": "plumbing",
+      "name": "Plumbing",
+      "industryGroup": "Home & Trade Services",
+      "businessModel": "Local Emergency & Scheduled Trade Service",
+      "keywords": [
+        "plumber",
+        "plumbing",
+        "blocked drains",
+        "hot water",
+        "leak detection",
+        "emergency plumber",
+        "gas fitting",
+        "pipe relining"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "emergency-plumbing",
+        "service-areas",
+        "about",
+        "contact",
+        "booking",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "pricing",
+        "reviews",
+        "get-a-quote",
+        "locations",
+        "blog"
+      ],
+      "conditionalPages": [
+        "commercial-plumbing",
+        "careers",
+        "financing"
+      ],
+      "optionalPages": [
+        "maintenance-tips",
+        "gallery",
+        "warranty"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "emergency-phone-header",
+          "core-plumbing-services",
+          "licence-and-insurance-badges",
+          "service-area-list",
+          "same-day-booking-cta"
+        ],
+        "services": [
+          "problem-symptoms",
+          "repair-process",
+          "upfront-pricing-or-callout-policy",
+          "emergency-cta"
+        ],
+        "contact": [
+          "24-7-phone-number",
+          "urgent-booking-form",
+          "service-coverage",
+          "response-time-expectations",
+          "licence-number"
+        ]
+      },
+      "customerExpectations": [
+        "24/7 emergency availability and response times",
+        "Licensed and insured plumbers with licence number displayed",
+        "Upfront call-out fee and pricing transparency",
+        "Local suburb coverage"
+      ],
+      "conversionRequirements": [
+        "Sticky click-to-call emergency button",
+        "Fast callback / booking form",
+        "Same-day dispatch clarity"
+      ],
+      "trustRequirements": [
+        "State/regional plumbing licence number",
+        "Workmanship warranty terms",
+        "Public liability insurance",
+        "Verified local reviews"
+      ],
+      "industryContentRequirements": [
+        "Dedicated pages for blocked drains, hot water systems, gas fitting, burst pipes",
+        "Clear call-out fee and after-hours surcharge disclosure",
+        "Safety and compliance standards"
+      ]
+    },
+    {
+      "id": "electrical-services",
+      "name": "Electrical Services",
+      "industryGroup": "Home & Trade Services",
+      "businessModel": "Local Emergency & Scheduled Trade Service",
+      "keywords": [
+        "electrician",
+        "electrical",
+        "switchboard upgrade",
+        "ev charger",
+        "smoke alarms",
+        "rewiring",
+        "lighting installation",
+        "emergency electrician"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "emergency-electrical",
+        "service-areas",
+        "about",
+        "contact",
+        "get-a-quote",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "reviews",
+        "pricing",
+        "locations",
+        "commercial-electrical",
+        "blog"
+      ],
+      "conditionalPages": [
+        "solar-and-ev",
+        "careers",
+        "safety-inspections"
+      ],
+      "optionalPages": [
+        "gallery",
+        "warranty",
+        "resources"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "licensed-electrician-hero",
+          "residential-and-commercial-services",
+          "electrical-licence-number",
+          "urgent-call-cta",
+          "local-reviews"
+        ],
+        "services": [
+          "safety-compliance",
+          "service-scope",
+          "certificate-of-compliance-info",
+          "quote-cta"
+        ],
+        "contact": [
+          "phone-number",
+          "quote-form",
+          "service-areas",
+          "business-hours",
+          "emergency-availability"
+        ]
+      },
+      "customerExpectations": [
+        "Electrical contractor licence displayed prominently",
+        "Safety compliance certificates provided",
+        "Residential vs. commercial capabilities",
+        "Prompt arrival and clean workmanship"
+      ],
+      "conversionRequirements": [
+        "Click-to-call for urgent faults",
+        "Quote request form for installations/upgrades",
+        "Clear service area check"
+      ],
+      "trustRequirements": [
+        "Official electrical contractor licence number",
+        "Compliance certificate guarantee",
+        "Insured technicians",
+        "Verified reviews"
+      ],
+      "industryContentRequirements": [
+        "Switchboard upgrades, EV chargers, smoke alarms, lighting, fault finding",
+        "Safety standards and electrical compliance explanations",
+        "Upfront pricing or quote process"
+      ]
+    },
+    {
+      "id": "hvac",
+      "name": "HVAC",
+      "industryGroup": "Home & Trade Services",
+      "businessModel": "Installation, Repair & Maintenance Service",
+      "keywords": [
+        "hvac",
+        "air conditioning",
+        "heating",
+        "cooling",
+        "ducted",
+        "split system",
+        "furnace",
+        "heat pump",
+        "ac repair"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "brands-and-systems",
+        "get-a-quote",
+        "service-areas",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "maintenance-plans",
+        "pricing",
+        "reviews",
+        "financing",
+        "locations"
+      ],
+      "conditionalPages": [
+        "commercial-hvac",
+        "rebates-and-incentives",
+        "careers"
+      ],
+      "optionalPages": [
+        "blog",
+        "energy-calculator",
+        "gallery"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "heating-and-cooling-hero",
+          "install-repair-maintain-pillars",
+          "supported-brands",
+          "quote-and-booking-cta",
+          "licences-and-reviews"
+        ],
+        "services": [
+          "system-types",
+          "warranty-details",
+          "maintenance-benefits",
+          "quote-cta"
+        ],
+        "contact": [
+          "phone-number",
+          "service-or-install-form",
+          "service-areas",
+          "hours",
+          "emergency-repair-info"
+        ]
+      },
+      "customerExpectations": [
+        "Supported brands and system types (split, ducted, heat pump)",
+        "Installation vs. repair vs. preventative maintenance clarity",
+        "Government rebates or financing options",
+        "Refrigeration/HVAC licensing"
+      ],
+      "conversionRequirements": [
+        "Separate repair booking vs. new installation quote paths",
+        "Click-to-call support",
+        "Seasonal maintenance plan signup"
+      ],
+      "trustRequirements": [
+        "Refrigeration/HVAC trade licences",
+        "Manufacturer-authorized installer badges",
+        "Parts and installation warranties",
+        "Verified customer reviews"
+      ],
+      "industryContentRequirements": [
+        "System sizing and energy-efficiency guidance",
+        "Rebate eligibility explanations where applicable",
+        "Seasonal servicing checklists"
+      ]
+    },
+    {
+      "id": "landscaping",
+      "name": "Landscaping",
+      "industryGroup": "Home & Property Services",
+      "businessModel": "Project Design-Build & Recurring Maintenance",
+      "keywords": [
+        "landscaping",
+        "garden design",
+        "lawn care",
+        "hardscaping",
+        "paving",
+        "retaining walls",
+        "turf",
+        "outdoor living"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "portfolio",
+        "get-a-quote",
+        "service-areas",
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "how-it-works",
+        "reviews",
+        "faqs",
+        "gallery",
+        "blog"
+      ],
+      "conditionalPages": [
+        "commercial-landscaping",
+        "maintenance-packages",
+        "locations"
+      ],
+      "optionalPages": [
+        "plant-guides",
+        "careers",
+        "resources"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "visual-project-hero",
+          "design-build-and-maintenance-services",
+          "featured-portfolio",
+          "consultation-cta",
+          "testimonials"
+        ],
+        "portfolio": [
+          "completed-projects-with-photos",
+          "scope-summary",
+          "location-or-style-tags"
+        ],
+        "contact": [
+          "consultation-form",
+          "phone-number",
+          "email-address",
+          "service-areas",
+          "project-budget-or-type"
+        ]
+      },
+      "customerExpectations": [
+        "High-quality portfolio of completed outdoor spaces",
+        "Clear distinction between design-build projects and ongoing maintenance",
+        "Transparent design-to-construction process",
+        "Realistic project timelines"
+      ],
+      "conversionRequirements": [
+        "On-site consultation / quote request form",
+        "Project type selector (design, hardscaping, lawn care)",
+        "Direct phone and email"
+      ],
+      "trustRequirements": [
+        "Trade licences for structural hardscaping/retaining walls",
+        "Insured crew",
+        "Real project photography",
+        "Client reviews"
+      ],
+      "industryContentRequirements": [
+        "Design, paving, turf, irrigation, and maintenance service breakdowns",
+        "Climate-appropriate plant and material guidance",
+        "Warranty on workmanship and plants"
+      ]
+    },
+    {
+      "id": "pest-control",
+      "name": "Pest Control",
+      "industryGroup": "Home & Trade Services",
+      "businessModel": "Local B2C & B2B Treatment Service",
+      "keywords": [
+        "pest control",
+        "termite inspection",
+        "rodent removal",
+        "ant treatment",
+        "cockroach control",
+        "bed bugs",
+        "exterminator",
+        "fumigation"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "pest-library-or-individual-pests",
+        "booking",
+        "service-areas",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "pricing",
+        "reviews",
+        "commercial-pest-control",
+        "safety-and-methods",
+        "get-a-quote"
+      ],
+      "conditionalPages": [
+        "termite-inspections",
+        "locations",
+        "blog"
+      ],
+      "optionalPages": [
+        "prevention-guides",
+        "careers",
+        "warranty"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "urgent-pest-hero",
+          "common-pests-grid",
+          "family-and-pet-safe-assurance",
+          "booking-cta",
+          "licences-and-reviews"
+        ],
+        "services": [
+          "treatment-process",
+          "pet-and-family-safety",
+          "re-treatment-warranty",
+          "booking-cta"
+        ],
+        "contact": [
+          "phone-number",
+          "pest-type-inquiry-form",
+          "service-areas",
+          "response-time",
+          "licence-info"
+        ]
+      },
+      "customerExpectations": [
+        "Pet-safe and family-safe treatment transparency",
+        "Specific guidance per pest (termites, rodents, spiders, ants)",
+        "Preparation and post-treatment safety instructions",
+        "Warranty / free re-treatment terms"
+      ],
+      "conversionRequirements": [
+        "Quick booking form with pest selector",
+        "Urgent click-to-call number",
+        "Clear inspection vs. treatment pricing"
+      ],
+      "trustRequirements": [
+        "Licensed pest management technicians",
+        "Eco/safety product certifications",
+        "Written service warranty",
+        "Verified reviews"
+      ],
+      "industryContentRequirements": [
+        "Individual pages for major regional pests and termite inspections",
+        "Before-and-after treatment preparation checklist",
+        "Commercial food-safety compliance where applicable"
+      ]
+    },
+    {
+      "id": "construction",
+      "name": "Construction",
+      "industryGroup": "Building & Construction",
+      "businessModel": "B2B / B2C Custom Build & General Contracting",
+      "keywords": [
+        "construction",
+        "builder",
+        "general contractor",
+        "commercial construction",
+        "custom home builder",
+        "civil construction",
+        "building company"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "projects-portfolio",
+        "about",
+        "safety-and-compliance",
+        "contact",
+        "get-a-quote",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "how-it-works",
+        "sectors",
+        "reviews",
+        "careers",
+        "faqs"
+      ],
+      "conditionalPages": [
+        "locations",
+        "subcontractors",
+        "news-blog"
+      ],
+      "optionalPages": [
+        "sustainability",
+        "awards",
+        "resources"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "capability-hero",
+          "core-sectors-and-services",
+          "featured-projects",
+          "accreditations-and-safety",
+          "tender-or-consultation-cta"
+        ],
+        "projects-portfolio": [
+          "project-scope",
+          "sector",
+          "completion-highlights",
+          "visual-documentation"
+        ],
+        "contact": [
+          "project-inquiry-form",
+          "office-address",
+          "phone-number",
+          "email-address",
+          "service-regions"
+        ]
+      },
+      "customerExpectations": [
+        "Proven track record of delivered builds",
+        "Registered builder licences and insurance",
+        "Clear pre-construction, budgeting, and delivery process",
+        "WHS/OSHA safety record"
+      ],
+      "conversionRequirements": [
+        "Consultation or tender inquiry form",
+        "Office phone and estimating email",
+        "Project type and timeline capture"
+      ],
+      "trustRequirements": [
+        "Registered builder licence numbers",
+        "Safety, quality, and environmental accreditations",
+        "Structural warranty details",
+        "Client and architect testimonials"
+      ],
+      "industryContentRequirements": [
+        "Detailed project case studies",
+        "Pre-construction and contract delivery methodology",
+        "Compliance and structural warranty information"
+      ]
+    },
+    {
+      "id": "home-renovation",
+      "name": "Home Renovation",
+      "industryGroup": "Building & Construction",
+      "businessModel": "Residential Remodeling Service",
+      "keywords": [
+        "home renovation",
+        "kitchen renovation",
+        "bathroom remodel",
+        "home extension",
+        "remodeling",
+        "interior renovation",
+        "basement finishing"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "portfolio",
+        "how-it-works",
+        "get-a-quote",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "reviews",
+        "pricing-guide",
+        "service-areas",
+        "gallery",
+        "blog"
+      ],
+      "conditionalPages": [
+        "design-consultations",
+        "showroom",
+        "financing"
+      ],
+      "optionalPages": [
+        "before-and-after",
+        "warranty",
+        "careers"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "renovation-showcase-hero",
+          "kitchen-bathroom-extension-services",
+          "step-by-step-process",
+          "before-after-portfolio",
+          "consultation-cta"
+        ],
+        "portfolio": [
+          "before-and-after-photos",
+          "room-type",
+          "materials-and-scope"
+        ],
+        "contact": [
+          "renovation-consultation-form",
+          "phone-number",
+          "service-areas",
+          "response-expectations",
+          "address-or-showroom"
+        ]
+      },
+      "customerExpectations": [
+        "Before-and-after examples of kitchens, bathrooms, and extensions",
+        "Realistic budget ranges and timelines",
+        "Permits and council approval handling",
+        "Single point of contact during build"
+      ],
+      "conversionRequirements": [
+        "Book a renovation consultation form",
+        "Room/project scope selector",
+        "Direct phone and showroom/office details"
+      ],
+      "trustRequirements": [
+        "Licensed residential builder credentials",
+        "Home building warranty insurance",
+        "Transparent fixed-price vs. cost-plus explanation",
+        "Homeowner reviews"
+      ],
+      "industryContentRequirements": [
+        "Dedicated pages for kitchen, bathroom, and full-home renovations",
+        "Timeline, permits, and living-during-renovation FAQs",
+        "Material selection and warranty terms"
+      ]
+    },
+    {
+      "id": "real-estate",
+      "name": "Real Estate",
+      "industryGroup": "Property & Real Estate",
+      "businessModel": "Brokerage, Sales & Property Management",
+      "keywords": [
+        "real estate",
+        "properties for sale",
+        "rentals",
+        "property management",
+        "realtor",
+        "real estate agent",
+        "home appraisal",
+        "listings"
+      ],
+      "essentialPages": [
+        "home",
+        "buy-listings",
+        "rent-listings",
+        "sell-appraisal",
+        "property-management",
+        "team-agents",
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "sold-results",
+        "suburb-guides",
+        "reviews",
+        "faqs",
+        "blog"
+      ],
+      "conditionalPages": [
+        "locations",
+        "commercial-property",
+        "careers"
+      ],
+      "optionalPages": [
+        "mortgage-calculator",
+        "open-homes",
+        "auction-results"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "property-search-bar",
+          "featured-listings",
+          "free-appraisal-cta",
+          "local-market-proof",
+          "agent-team-highlight"
+        ],
+        "sell-appraisal": [
+          "appraisal-request-form",
+          "recent-sales-proof",
+          "selling-process",
+          "agent-credentials"
+        ],
+        "contact": [
+          "inquiry-form",
+          "office-address",
+          "phone-number",
+          "business-hours",
+          "map",
+          "agent-directory-link"
+        ]
+      },
+      "customerExpectations": [
+        "Searchable, up-to-date property listings",
+        "Local suburb knowledge and sold results",
+        "Clear appraisal and selling process",
+        "Accessible agent profiles and contact details"
+      ],
+      "conversionRequirements": [
+        "Property inquiry & inspection booking forms",
+        "Free property appraisal lead form",
+        "Direct agent phone/email"
+      ],
+      "trustRequirements": [
+        "Real estate agency licence details",
+        "Verified recent sales & client reviews",
+        "Local office address and team bios",
+        "Privacy and fair-housing/regulatory disclosures"
+      ],
+      "industryContentRequirements": [
+        "Individual listing detail pages with floorplans and features",
+        "Suburb market profiles",
+        "Landlord/property management fee and service overview"
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics",
+      "industryGroup": "Supply Chain & Freight",
+      "businessModel": "B2B Freight, Warehousing & 3PL",
+      "keywords": [
+        "logistics",
+        "3pl",
+        "freight forwarding",
+        "warehousing",
+        "supply chain",
+        "distribution",
+        "container freight",
+        "cold chain"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "industries-served",
+        "network-coverage",
+        "get-a-quote",
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "tracking",
+        "case-studies",
+        "certifications-and-compliance",
+        "faqs",
+        "resources"
+      ],
+      "conditionalPages": [
+        "locations",
+        "careers",
+        "client-portal"
+      ],
+      "optionalPages": [
+        "blog",
+        "sustainability",
+        "api-integrations"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "supply-chain-value-prop",
+          "core-freight-and-3pl-services",
+          "geographic-network",
+          "quote-cta",
+          "compliance-and-sla-metrics"
+        ],
+        "services": [
+          "modes-and-capabilities",
+          "warehousing-specs",
+          "technology-visibility",
+          "quote-cta"
+        ],
+        "contact": [
+          "freight-quote-form",
+          "operations-phone",
+          "email-address",
+          "depot-locations",
+          "business-hours"
+        ]
+      },
+      "customerExpectations": [
+        "Clear freight modes (road, air, sea, 3PL warehousing)",
+        "Geographic corridors and depot coverage",
+        "Shipment tracking and WMS/ERP integration capabilities",
+        "Transit SLAs and safety compliance"
+      ],
+      "conversionRequirements": [
+        "Freight quote form (origin, destination, weight/volume, mode)",
+        "Direct operations/sales contact",
+        "Existing customer tracking link"
+      ],
+      "trustRequirements": [
+        "ISO/customs/chain-of-responsibility accreditations",
+        "Transit insurance and liability terms",
+        "Fleet and warehouse security details",
+        "Enterprise client case studies"
+      ],
+      "industryContentRequirements": [
+        "3PL, freight forwarding, customs clearance, and cold-chain specs",
+        "Incoterms/compliance guides",
+        "Service coverage map and transit times"
+      ]
+    },
+    {
+      "id": "courier-services",
+      "name": "Courier Services",
+      "industryGroup": "Delivery & Parcel Services",
+      "businessModel": "B2B & B2C Same-Day / Express Delivery",
+      "keywords": [
+        "courier",
+        "same day delivery",
+        "express parcel",
+        "parcel delivery",
+        "messenger service",
+        "next day courier",
+        "local courier"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "pricing-and-rates",
+        "book-a-delivery",
+        "tracking",
+        "service-areas",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "business-accounts",
+        "prohibited-items",
+        "reviews",
+        "how-it-works",
+        "support"
+      ],
+      "conditionalPages": [
+        "locations",
+        "api-ecommerce-integrations",
+        "careers"
+      ],
+      "optionalPages": [
+        "packaging-guide",
+        "blog",
+        "sustainability"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "instant-quote-or-booking-hero",
+          "delivery-speed-tiers",
+          "tracking-lookup",
+          "coverage-areas",
+          "business-account-cta"
+        ],
+        "pricing-and-rates": [
+          "zone-or-weight-pricing",
+          "cutoff-times",
+          "surcharges-disclosure"
+        ],
+        "contact": [
+          "support-form",
+          "dispatch-phone",
+          "tracking-help",
+          "operating-hours",
+          "service-coverage"
+        ]
+      },
+      "customerExpectations": [
+        "Clear cutoff times for same-day and express delivery",
+        "Simple parcel tracking",
+        "Transparent weight/size limits and prohibited items",
+        "Proof of delivery (POD) and insurance options"
+      ],
+      "conversionRequirements": [
+        "Quick quote and book-a-courier flow",
+        "Business account signup form",
+        "Accessible parcel tracking input"
+      ],
+      "trustRequirements": [
+        "Transit cover / lost parcel policy",
+        "Live tracking and POD guarantees",
+        "Clear terms of carriage",
+        "Customer reliability reviews"
+      ],
+      "industryContentRequirements": [
+        "Same-day, overnight, and scheduled courier tier explanations",
+        "Packaging and prohibited goods guidelines",
+        "Cut-off times by metro/regional zone"
+      ]
+    },
+    {
+      "id": "transportation",
+      "name": "Transportation",
+      "industryGroup": "Passenger & Charter Transport",
+      "businessModel": "B2C & B2B Passenger / Charter Mobility",
+      "keywords": [
+        "transportation",
+        "airport transfer",
+        "chauffeur",
+        "charter bus",
+        "shuttle service",
+        "private driver",
+        "limousine",
+        "corporate transport"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "fleet",
+        "booking",
+        "pricing-or-rates",
+        "service-areas",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "corporate-accounts",
+        "reviews",
+        "cancellation-policy",
+        "airport-transfers",
+        "locations"
+      ],
+      "conditionalPages": [
+        "event-transfers",
+        "wedding-transport",
+        "careers"
+      ],
+      "optionalPages": [
+        "blog",
+        "safety-standards",
+        "gallery"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "booking-widget-or-cta",
+          "fleet-overview",
+          "key-transfer-routes",
+          "reliability-guarantees",
+          "reviews"
+        ],
+        "fleet": [
+          "vehicle-categories",
+          "passenger-and-luggage-capacity",
+          "amenities"
+        ],
+        "contact": [
+          "24-7-booking-support",
+          "phone-number",
+          "email-address",
+          "service-areas",
+          "cancellation-info"
+        ]
+      },
+      "customerExpectations": [
+        "Vehicle types with passenger and luggage capacities",
+        "Upfront fixed fares or clear rate structure",
+        "Flight tracking and wait-time policies",
+        "Licensed, vetted drivers"
+      ],
+      "conversionRequirements": [
+        "Online transfer booking or instant quote form",
+        "Direct 24/7 dispatch phone",
+        "Corporate account inquiry"
+      ],
+      "trustRequirements": [
+        "Commercial passenger vehicle accreditation",
+        "Comprehensive passenger insurance",
+        "Clear cancellation and no-show policies",
+        "Verified traveler reviews"
+      ],
+      "industryContentRequirements": [
+        "Airport pickup procedures and flight delay policies",
+        "Fleet specifications and child-seat availability",
+        "Group and corporate charter options"
+      ]
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive",
+      "industryGroup": "Automotive Sales & Mechanical",
+      "businessModel": "Dealership / Auto Repair & Servicing",
+      "keywords": [
+        "automotive",
+        "auto repair",
+        "mechanic",
+        "car dealership",
+        "logbook service",
+        "brake repair",
+        "used cars",
+        "tyres"
+      ],
+      "essentialPages": [
+        "home",
+        "services-or-inventory",
+        "booking",
+        "about",
+        "contact",
+        "locations",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "pricing-or-financing",
+        "reviews",
+        "warranty",
+        "specials",
+        "get-a-quote"
+      ],
+      "conditionalPages": [
+        "trade-in",
+        "roadworthy-inspections",
+        "careers"
+      ],
+      "optionalPages": [
+        "blog",
+        "maintenance-schedule",
+        "gallery"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "service-or-vehicle-hero",
+          "core-offerings",
+          "brands-serviced-or-stocked",
+          "booking-cta",
+          "reviews-and-certifications"
+        ],
+        "contact": [
+          "booking-or-inquiry-form",
+          "workshop-address",
+          "map",
+          "phone-number",
+          "business-hours",
+          "drop-off-instructions"
+        ]
+      },
+      "customerExpectations": [
+        "Makes and models serviced or in stock",
+        "Clear pricing, logbook warranty protection, or finance disclosures",
+        "Workshop address, map, and drop-off hours",
+        "Qualified technicians or dealer licensing"
+      ],
+      "conversionRequirements": [
+        "Service booking or test-drive form",
+        "Click-to-call workshop/sales desk",
+        "Quote request with vehicle registration/model"
+      ],
+      "trustRequirements": [
+        "Motor repairer or dealer licence number",
+        "Parts and labour warranty terms",
+        "OEM/manufacturer warranty compliance",
+        "Customer reviews"
+      ],
+      "industryContentRequirements": [
+        "Logbook servicing, diagnostics, brakes, tyres, or vehicle specs",
+        "Loan car / courtesy shuttle availability",
+        "Transparent inspection and approval policy"
+      ]
+    },
+    {
+      "id": "e-commerce",
+      "name": "E-commerce",
+      "industryGroup": "Online Retail",
+      "businessModel": "Direct-to-Consumer / Online Storefront",
+      "keywords": [
+        "ecommerce",
+        "e-commerce",
+        "online store",
+        "shop",
+        "add to cart",
+        "checkout",
+        "free shipping",
+        "products",
+        "retail"
+      ],
+      "essentialPages": [
+        "home",
+        "shop-catalog",
+        "category-pages",
+        "product-detail-pages",
+        "cart-and-checkout",
+        "shipping-policy",
+        "returns-and-refunds",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "reviews",
+        "track-order",
+        "size-or-buying-guide",
+        "support",
+        "blog"
+      ],
+      "conditionalPages": [
+        "wholesale",
+        "store-locator",
+        "gift-cards"
+      ],
+      "optionalPages": [
+        "loyalty-program",
+        "sustainability",
+        "careers"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "featured-collections",
+          "bestsellers",
+          "shipping-and-returns-value-bar",
+          "social-proof",
+          "newsletter-or-offer"
+        ],
+        "product-detail-pages": [
+          "product-images",
+          "clear-price-and-currency",
+          "variant-selector",
+          "specifications",
+          "shipping-and-returns-summary",
+          "add-to-cart-cta",
+          "reviews"
+        ],
+        "contact": [
+          "support-form",
+          "support-email",
+          "order-help-instructions",
+          "response-hours",
+          "returns-link"
+        ]
+      },
+      "customerExpectations": [
+        "Clear product photography, specs, stock status, and pricing",
+        "Upfront shipping costs, delivery estimates, and return window",
+        "Secure checkout with familiar payment methods",
+        "Responsive order support"
+      ],
+      "conversionRequirements": [
+        "Frictionless add-to-cart and checkout",
+        "Clear shipping threshold and payment badges",
+        "Guest checkout support"
+      ],
+      "trustRequirements": [
+        "Transparent shipping, returns, and warranty policies",
+        "Secure payment indicators",
+        "Verified buyer reviews",
+        "Real business contact details"
+      ],
+      "industryContentRequirements": [
+        "Buying/sizing guides and care instructions",
+        "Order tracking and customer support FAQ",
+        "Tax/GST/VAT and currency clarity"
+      ]
+    },
+    {
+      "id": "saas",
+      "name": "SaaS",
+      "industryGroup": "Software & Technology",
+      "businessModel": "B2B / B2C Subscription Cloud Software",
+      "keywords": [
+        "saas",
+        "software",
+        "cloud platform",
+        "free trial",
+        "pricing plans",
+        "api",
+        "integrations",
+        "dashboard",
+        "workspace"
+      ],
+      "essentialPages": [
+        "home",
+        "features-or-product",
+        "pricing",
+        "solutions-or-use-cases",
+        "documentation-or-help",
+        "about",
+        "contact",
+        "security",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "integrations",
+        "customers-or-case-studies",
+        "book-a-demo",
+        "blog",
+        "changelog",
+        "status"
+      ],
+      "conditionalPages": [
+        "enterprise",
+        "api-reference",
+        "careers",
+        "comparisons"
+      ],
+      "optionalPages": [
+        "templates",
+        "community",
+        "partners"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "clear-product-positioning",
+          "product-ui-visual",
+          "core-capabilities",
+          "social-proof-logos",
+          "trial-or-demo-cta"
+        ],
+        "pricing": [
+          "plan-comparison-tiers",
+          "billing-toggle-clarity",
+          "included-limits",
+          "enterprise-cta",
+          "pricing-faqs"
+        ],
+        "security": [
+          "data-protection-practices",
+          "compliance-certifications",
+          "uptime-and-access-controls"
+        ]
+      },
+      "customerExpectations": [
+        "Immediate clarity on what the software does and who it is for",
+        "Transparent pricing tiers and trial/demo path",
+        "Product screenshots or interactive demos",
+        "Security, privacy, and integration details"
+      ],
+      "conversionRequirements": [
+        "Start free trial / sign up CTA",
+        "Book a demo form for sales-assisted plans",
+        "Clear onboarding expectations"
+      ],
+      "trustRequirements": [
+        "Security & compliance page (SOC 2 / GDPR / encryption as applicable)",
+        "Customer logos and quantified case studies",
+        "Public status/SLA and transparent terms",
+        "Responsive support channels"
+      ],
+      "industryContentRequirements": [
+        "Use-case and role-based solution pages",
+        "Integration directory and documentation",
+        "Pricing FAQ covering seats, usage, and cancellation"
+      ]
+    },
+    {
+      "id": "software-development",
+      "name": "Software Development",
+      "industryGroup": "Technology Services",
+      "businessModel": "B2B Custom Engineering Agency / Consultancy",
+      "keywords": [
+        "software development",
+        "web development",
+        "mobile app development",
+        "custom software",
+        "engineering agency",
+        "devops",
+        "full-stack"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "case-studies-portfolio",
+        "how-it-works",
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "technologies",
+        "industries",
+        "reviews",
+        "blog",
+        "careers"
+      ],
+      "conditionalPages": [
+        "engagement-models",
+        "pricing-guide",
+        "security-and-ip"
+      ],
+      "optionalPages": [
+        "open-source",
+        "resources",
+        "events"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "engineering-positioning",
+          "core-capabilities",
+          "featured-case-studies",
+          "tech-stack-expertise",
+          "discovery-call-cta"
+        ],
+        "case-studies-portfolio": [
+          "client-problem",
+          "architecture-and-solution",
+          "measurable-outcomes"
+        ],
+        "contact": [
+          "project-brief-form",
+          "email-address",
+          "booking-or-discovery-call",
+          "response-expectations",
+          "nda-assurance"
+        ]
+      },
+      "customerExpectations": [
+        "Concrete case studies with business and technical outcomes",
+        "Clear engagement models (dedicated team, fixed scope, advisory)",
+        "IP ownership and code quality assurances",
+        "Seniority and location of engineering team"
+      ],
+      "conversionRequirements": [
+        "Book a technical discovery call / submit project brief",
+        "Direct email and scheduling option",
+        "Clear next-step timeline"
+      ],
+      "trustRequirements": [
+        "Verified client testimonials and case studies",
+        "IP ownership and NDA readiness",
+        "Security and QA process transparency",
+        "Leadership and team visibility"
+      ],
+      "industryContentRequirements": [
+        "Capability pages (web, mobile, cloud, AI, integrations)",
+        "Delivery process (discovery, sprints, QA, handover)",
+        "Technology stack and architecture standards"
+      ]
+    },
+    {
+      "id": "digital-marketing",
+      "name": "Digital Marketing",
+      "industryGroup": "Marketing & Advertising",
+      "businessModel": "B2B Retainer & Performance Agency",
+      "keywords": [
+        "digital marketing",
+        "seo agency",
+        "ppc",
+        "google ads",
+        "social media marketing",
+        "content marketing",
+        "cro agency",
+        "performance marketing"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "case-studies",
+        "about",
+        "contact",
+        "get-a-quote",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "how-it-works",
+        "reviews",
+        "pricing-or-packages",
+        "blog",
+        "faqs"
+      ],
+      "conditionalPages": [
+        "industries",
+        "free-audit-offer",
+        "careers"
+      ],
+      "optionalPages": [
+        "resources",
+        "podcast-or-webinars",
+        "partners"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "outcome-driven-hero",
+          "channel-services",
+          "verified-client-results",
+          "strategy-call-cta",
+          "client-logos"
+        ],
+        "case-studies": [
+          "baseline-challenge",
+          "strategy-executed",
+          "verified-metrics",
+          "timeframe"
+        ],
+        "contact": [
+          "strategy-call-form",
+          "phone-number",
+          "email-address",
+          "website-url-field",
+          "response-sla"
+        ]
+      },
+      "customerExpectations": [
+        "Quantified case studies with real attribution (not vague claims)",
+        "Clear channel specialization (SEO, paid search, paid social, CRO)",
+        "Transparent reporting cadence and contract terms",
+        "Who actually manages the account"
+      ],
+      "conversionRequirements": [
+        "Strategy call or free audit request form",
+        "Direct agency contact details",
+        "Clear qualification questions"
+      ],
+      "trustRequirements": [
+        "Platform partner certifications (if held)",
+        "Specific, verifiable client case studies",
+        "Transparent retainer/lock-in terms",
+        "Real team bios"
+      ],
+      "industryContentRequirements": [
+        "Dedicated pages per channel (SEO, PPC, Paid Social, Email, CRO)",
+        "Reporting and KPI methodology",
+        "Industry-specific campaign expertise"
+      ]
+    },
+    {
+      "id": "consulting",
+      "name": "Consulting",
+      "industryGroup": "Business Advisory",
+      "businessModel": "B2B Management / Strategy / Specialist Advisory",
+      "keywords": [
+        "consulting",
+        "management consulting",
+        "business advisory",
+        "strategy consultant",
+        "transformation",
+        "advisory firm"
+      ],
+      "essentialPages": [
+        "home",
+        "services-or-practices",
+        "industries",
+        "case-studies",
+        "about",
+        "leadership-team",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "insights-blog",
+        "how-it-works",
+        "reviews",
+        "careers"
+      ],
+      "conditionalPages": [
+        "locations",
+        "resources-whitepapers",
+        "events"
+      ],
+      "optionalPages": [
+        "press",
+        "partners",
+        "faqs"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "executive-value-proposition",
+          "practice-areas",
+          "selected-engagements",
+          "thought-leadership",
+          "consultation-cta"
+        ],
+        "leadership-team": [
+          "partner-credentials",
+          "domain-experience",
+          "speaking-or-publications"
+        ],
+        "contact": [
+          "consultation-inquiry-form",
+          "office-locations",
+          "email-address",
+          "phone-number",
+          "confidentiality-note"
+        ]
+      },
+      "customerExpectations": [
+        "Credible partner/consultant backgrounds",
+        "Clear methodology and engagement structure",
+        "Relevant industry case studies and insights",
+        "Confidentiality and executive communication"
+      ],
+      "conversionRequirements": [
+        "Executive consultation request form",
+        "Direct office and partner contact info",
+        "Clear engagement scoping next steps"
+      ],
+      "trustRequirements": [
+        "Named leadership with verifiable credentials",
+        "Client impact case studies",
+        "Confidentiality assurances",
+        "Original thought leadership"
+      ],
+      "industryContentRequirements": [
+        "Practice area pages",
+        "Industry vertical perspectives",
+        "Frameworks, whitepapers, or diagnostic overviews"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare",
+      "industryGroup": "Medical & Clinical Services",
+      "businessModel": "Patient Care Clinic / Allied Health",
+      "keywords": [
+        "healthcare",
+        "medical clinic",
+        "gp",
+        "doctor",
+        "physiotherapy",
+        "telehealth",
+        "allied health",
+        "patient care",
+        "medical centre"
+      ],
+      "essentialPages": [
+        "home",
+        "services-and-treatments",
+        "practitioners",
+        "booking-appointments",
+        "patient-information",
+        "about",
+        "contact",
+        "locations",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "fees-and-billing",
+        "faqs",
+        "telehealth",
+        "new-patients",
+        "accessibility-info"
+      ],
+      "conditionalPages": [
+        "referrals",
+        "careers",
+        "blog"
+      ],
+      "optionalPages": [
+        "patient-forms",
+        "community-programs",
+        "feedback-complaints"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "patient-focused-hero",
+          "clinical-services",
+          "book-appointment-cta",
+          "clinic-hours-and-location",
+          "practitioner-credentials"
+        ],
+        "practitioners": [
+          "qualifications",
+          "registration-numbers",
+          "special-interests",
+          "languages-spoken"
+        ],
+        "contact": [
+          "clinic-address",
+          "map-and-parking",
+          "phone-number",
+          "opening-hours",
+          "after-hours-emergency-guidance",
+          "booking-link"
+        ]
+      },
+      "customerExpectations": [
+        "Clear appointment booking and new-patient process",
+        "Practitioner qualifications and clinical specialties",
+        "Fees, Medicare/insurance billing, and bulk-billing clarity",
+        "Accessibility, parking, and after-hours emergency guidance"
+      ],
+      "conversionRequirements": [
+        "Online appointment booking link/flow",
+        "Clinic reception phone number",
+        "New patient and referral instructions"
+      ],
+      "trustRequirements": [
+        "Practitioner registrations and medical accreditations",
+        "Health privacy / HIPAA / APP compliance notice",
+        "Clear emergency disclaimer (do not use form for emergencies)",
+        "Accurate clinical information"
+      ],
+      "industryContentRequirements": [
+        "Treatment/service explanations in plain patient language",
+        "Fees, rebates, and cancellation policy",
+        "After-hours and emergency instructions"
+      ]
+    },
+    {
+      "id": "dental-clinics",
+      "name": "Dental Clinics",
+      "industryGroup": "Medical & Dental",
+      "businessModel": "Local Clinical Dental Practice",
+      "keywords": [
+        "dental",
+        "dentist",
+        "dental clinic",
+        "teeth whitening",
+        "dental implants",
+        "invisalign",
+        "orthodontics",
+        "emergency dentist"
+      ],
+      "essentialPages": [
+        "home",
+        "treatments",
+        "individual-treatment-pages",
+        "dentists-team",
+        "booking",
+        "fees-and-payment-plans",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "emergency-dental",
+        "new-patients",
+        "reviews",
+        "locations",
+        "technology"
+      ],
+      "conditionalPages": [
+        "smile-gallery",
+        "careers",
+        "blog"
+      ],
+      "optionalPages": [
+        "nervous-patients",
+        "kids-dental",
+        "referrals"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "welcoming-patient-hero",
+          "general-cosmetic-emergency-treatments",
+          "book-online-cta",
+          "health-funds-and-payment-plans",
+          "dentist-team-and-reviews"
+        ],
+        "treatments": [
+          "what-to-expect",
+          "candidacy",
+          "aftercare",
+          "booking-cta"
+        ],
+        "contact": [
+          "clinic-address",
+          "map-and-parking",
+          "phone-number",
+          "opening-hours",
+          "emergency-appointments",
+          "booking-cta"
+        ]
+      },
+      "customerExpectations": [
+        "Full treatment breakdown (general, cosmetic, implants, emergency)",
+        "Health fund / insurance acceptance and payment plans",
+        "Dentist profiles to reduce dental anxiety",
+        "Clear clinic hours, parking, and emergency availability"
+      ],
+      "conversionRequirements": [
+        "Online dental booking button",
+        "Reception click-to-call for emergencies",
+        "New-patient offer or first-visit guide"
+      ],
+      "trustRequirements": [
+        "Registered dentist credentials",
+        "Sterilisation and clinical accreditation",
+        "Clear health-fund and fee transparency",
+        "Compliant patient testimonials"
+      ],
+      "industryContentRequirements": [
+        "Dedicated pages for major treatments (checkups, implants, orthodontics, whitening, emergency)",
+        "Payment plan and insurance explanations",
+        "First-visit expectations and anxious-patient care"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "industryGroup": "Education & Training",
+      "businessModel": "Courses, Coaching, School or RTO",
+      "keywords": [
+        "education",
+        "courses",
+        "training",
+        "academy",
+        "online course",
+        "tutoring",
+        "school",
+        "certification",
+        "curriculum"
+      ],
+      "essentialPages": [
+        "home",
+        "courses-or-programs",
+        "individual-course-pages",
+        "admissions-or-enrol",
+        "about",
+        "instructors",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "tuition-and-pricing",
+        "student-outcomes-reviews",
+        "schedule-or-calendar",
+        "resources",
+        "blog"
+      ],
+      "conditionalPages": [
+        "campuses-locations",
+        "scholarships",
+        "corporate-training",
+        "careers"
+      ],
+      "optionalPages": [
+        "events-open-days",
+        "alumni",
+        "support"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "learning-outcome-hero",
+          "featured-programs",
+          "accreditation-and-outcomes",
+          "enrol-or-info-session-cta",
+          "student-testimonials"
+        ],
+        "individual-course-pages": [
+          "curriculum-syllabus",
+          "prerequisites",
+          "duration-and-format",
+          "tuition-fees",
+          "outcomes",
+          "enrol-cta"
+        ],
+        "contact": [
+          "admissions-form",
+          "phone-number",
+          "email-address",
+          "campus-or-support-hours",
+          "response-expectations"
+        ]
+      },
+      "customerExpectations": [
+        "Detailed syllabus, duration, delivery mode (online/in-person), and prerequisites",
+        "Tuition fees, payment plans, and refund policy",
+        "Instructor qualifications and accreditation status",
+        "Clear enrolment steps and intake dates"
+      ],
+      "conversionRequirements": [
+        "Enrol now or download syllabus / book info session",
+        "Admissions inquiry form",
+        "Clear intake dates"
+      ],
+      "trustRequirements": [
+        "Accreditation / registration details where applicable",
+        "Named instructors with qualifications",
+        "Verified student outcomes and reviews",
+        "Transparent refund and deferral policies"
+      ],
+      "industryContentRequirements": [
+        "Course syllabi and learning outcomes",
+        "Assessment and certification details",
+        "Student support and technical requirements"
+      ]
+    },
+    {
+      "id": "restaurants",
+      "name": "Restaurants",
+      "industryGroup": "Food & Beverage",
+      "businessModel": "Dine-In, Takeaway & Catering Venue",
+      "keywords": [
+        "restaurant",
+        "menu",
+        "book a table",
+        "cafe",
+        "bistro",
+        "dining",
+        "takeaway",
+        "catering",
+        "reservations"
+      ],
+      "essentialPages": [
+        "home",
+        "menu",
+        "reservations",
+        "about",
+        "contact",
+        "locations-and-hours",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "private-dining-and-functions",
+        "order-online",
+        "gift-cards",
+        "gallery",
+        "reviews"
+      ],
+      "conditionalPages": [
+        "catering",
+        "whats-on-events",
+        "careers"
+      ],
+      "optionalPages": [
+        "suppliers-story",
+        "blog",
+        "faqs"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "atmosphere-and-cuisine-hero",
+          "opening-hours-and-address",
+          "menu-and-booking-ctas",
+          "signature-dishes",
+          "reviews"
+        ],
+        "menu": [
+          "html-readable-menu",
+          "prices",
+          "dietary-tags-gf-vg-v",
+          "drinks-list"
+        ],
+        "contact": [
+          "street-address",
+          "map-and-parking",
+          "phone-number",
+          "opening-hours",
+          "reservation-link",
+          "group-booking-inquiry"
+        ]
+      },
+      "customerExpectations": [
+        "Mobile-friendly, readable HTML menu with prices (not PDF-only)",
+        "Dietary options clearly labeled (GF, vegan, vegetarian, allergen notes)",
+        "Accurate opening hours, street address, and parking/transit info",
+        "Fast table booking"
+      ],
+      "conversionRequirements": [
+        "Prominent Book a Table CTA",
+        "Online ordering or takeaway link if offered",
+        "Function/group inquiry form"
+      ],
+      "trustRequirements": [
+        "Up-to-date hours and holiday notices",
+        "Allergen and dietary transparency",
+        "Real food and venue photography",
+        "Diner reviews"
+      ],
+      "industryContentRequirements": [
+        "Full menu with dietary markings",
+        "Private dining / group booking packages",
+        "Cancellation and large-group policies"
+      ]
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitality",
+      "industryGroup": "Hotels & Accommodation",
+      "businessModel": "Hotel, Resort, Boutique Stay or Venue",
+      "keywords": [
+        "hotel",
+        "resort",
+        "accommodation",
+        "boutique stay",
+        "rooms",
+        "suites",
+        "hospitality",
+        "book direct",
+        "retreat"
+      ],
+      "essentialPages": [
+        "home",
+        "rooms-and-suites",
+        "booking",
+        "amenities-and-dining",
+        "location-and-getting-here",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "special-offers",
+        "gallery",
+        "local-guide",
+        "reviews",
+        "events-and-weddings"
+      ],
+      "conditionalPages": [
+        "spa-wellness",
+        "accessibility",
+        "careers"
+      ],
+      "optionalPages": [
+        "gift-vouchers",
+        "sustainability",
+        "blog"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "destination-hero",
+          "direct-booking-bar",
+          "room-categories",
+          "key-amenities",
+          "guest-reviews"
+        ],
+        "rooms-and-suites": [
+          "room-photos",
+          "bedding-and-capacity",
+          "amenities-list",
+          "rate-and-book-cta"
+        ],
+        "contact": [
+          "property-address",
+          "directions-and-parking",
+          "reception-phone",
+          "email-address",
+          "check-in-check-out-times"
+        ]
+      },
+      "customerExpectations": [
+        "High-resolution room photography, capacities, and amenities",
+        "Clear check-in/out times, parking, Wi-Fi, and pet/child policies",
+        "Transparent cancellation and deposit policies",
+        "Best-rate or direct-booking benefits"
+      ],
+      "conversionRequirements": [
+        "Direct booking engine / reservation flow",
+        "Group/event inquiry form",
+        "Concierge phone and email"
+      ],
+      "trustRequirements": [
+        "Transparent fees and cancellation policy",
+        "Accessibility information",
+        "Verified guest reviews",
+        "Safety and property standards"
+      ],
+      "industryContentRequirements": [
+        "Room-by-room details and floorplans/sizes",
+        "On-site dining, pool, and facility hours",
+        "Local attractions and airport transfer directions"
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "industryGroup": "Travel & Tourism",
+      "businessModel": "Tour Operator, Travel Agency or Experience Provider",
+      "keywords": [
+        "travel",
+        "tours",
+        "itinerary",
+        "vacations",
+        "travel agency",
+        "guided tours",
+        "experiences",
+        "holiday packages"
+      ],
+      "essentialPages": [
+        "home",
+        "tours-or-destinations",
+        "individual-tour-pages",
+        "booking",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "reviews",
+        "how-it-works",
+        "travel-guides-blog",
+        "cancellation-and-booking-policy",
+        "custom-trips"
+      ],
+      "conditionalPages": [
+        "group-travel",
+        "travel-insurance-info",
+        "locations"
+      ],
+      "optionalPages": [
+        "gallery",
+        "sustainability",
+        "careers"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "destination-inspiration-hero",
+          "featured-tours",
+          "why-travel-with-us",
+          "trip-finder-or-cta",
+          "traveler-reviews"
+        ],
+        "individual-tour-pages": [
+          "day-by-day-itinerary",
+          "inclusions-and-exclusions",
+          "dates-and-pricing",
+          "fitness-or-group-size",
+          "book-or-inquire-cta"
+        ],
+        "contact": [
+          "trip-inquiry-form",
+          "phone-number",
+          "email-address",
+          "operating-hours",
+          "timezone"
+        ]
+      },
+      "customerExpectations": [
+        "Day-by-day itineraries with clear inclusions and exclusions",
+        "Departure dates, group sizes, and upfront pricing/currency",
+        "Cancellation, refund, and travel insurance requirements",
+        "Local expertise and safety standards"
+      ],
+      "conversionRequirements": [
+        "Tour booking or custom itinerary inquiry form",
+        "Direct specialist phone/chat",
+        "Brochure/itinerary request option"
+      ],
+      "trustRequirements": [
+        "Tourism/travel agency accreditation",
+        "Clear booking terms and financial protection",
+        "Verified traveler reviews",
+        "Safety and emergency support details"
+      ],
+      "industryContentRequirements": [
+        "Detailed destination and tour pages",
+        "Packing, visa, and seasonal travel advice",
+        "Clear inclusions/exclusions and single-supplement disclosures"
+      ]
+    },
+    {
+      "id": "beauty",
+      "name": "Beauty",
+      "industryGroup": "Beauty, Salon & Aesthetics",
+      "businessModel": "Local Appointment-Based Salon / Clinic",
+      "keywords": [
+        "beauty salon",
+        "hair salon",
+        "skin clinic",
+        "day spa",
+        "nails",
+        "brows",
+        "facials",
+        "cosmetic clinic"
+      ],
+      "essentialPages": [
+        "home",
+        "services-and-treatments",
+        "pricing-menu",
+        "booking",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "gallery",
+        "team-stylists",
+        "reviews",
+        "gift-cards",
+        "cancellation-policy"
+      ],
+      "conditionalPages": [
+        "shop-products",
+        "locations",
+        "memberships"
+      ],
+      "optionalPages": [
+        "blog",
+        "aftercare-guides",
+        "careers"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "brand-aesthetic-hero",
+          "signature-treatments",
+          "book-now-cta",
+          "stylist-and-salon-proof",
+          "reviews"
+        ],
+        "pricing-menu": [
+          "treatment-categories",
+          "duration",
+          "clear-pricing",
+          "book-cta"
+        ],
+        "contact": [
+          "salon-address",
+          "parking-info",
+          "phone-number",
+          "opening-hours",
+          "booking-link",
+          "cancellation-policy-note"
+        ]
+      },
+      "customerExpectations": [
+        "Full service menu with prices and treatment durations",
+        "Real portfolio photos of salon work",
+        "Easy 24/7 online appointment booking",
+        "Clear deposit, late-arrival, and cancellation policies"
+      ],
+      "conversionRequirements": [
+        "Instant online booking widget/link",
+        "Gift voucher purchase option",
+        "Phone/SMS inquiry for consultations"
+      ],
+      "trustRequirements": [
+        "Qualified therapists/stylists and hygiene standards",
+        "Authentic before-and-after or portfolio imagery",
+        "Verified client reviews",
+        "Transparent deposit/cancellation rules"
+      ],
+      "industryContentRequirements": [
+        "Pre-treatment and aftercare guides",
+        "Consultation requirements for color/skin procedures",
+        "Product brands stocked and used"
+      ]
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness",
+      "industryGroup": "Health & Fitness",
+      "businessModel": "Gym, Studio, Personal Training or Coaching",
+      "keywords": [
+        "fitness",
+        "gym",
+        "personal training",
+        "pilates",
+        "yoga studio",
+        "crossfit",
+        "membership",
+        "classes",
+        "workout"
+      ],
+      "essentialPages": [
+        "home",
+        "classes-or-programs",
+        "timetable-schedule",
+        "pricing-memberships",
+        "free-trial-or-booking",
+        "about",
+        "contact",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "trainers-coaches",
+        "results-testimonials",
+        "locations",
+        "how-it-works"
+      ],
+      "conditionalPages": [
+        "online-coaching",
+        "nutrition",
+        "careers"
+      ],
+      "optionalPages": [
+        "blog",
+        "merch-shop",
+        "community-events"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "energetic-community-hero",
+          "programs-and-classes",
+          "trial-offer-cta",
+          "member-transformations-or-reviews",
+          "location-and-hours"
+        ],
+        "pricing-memberships": [
+          "membership-tiers",
+          "contract-and-cancellation-terms",
+          "trial-pass",
+          "join-cta"
+        ],
+        "contact": [
+          "trial-or-inquiry-form",
+          "studio-address",
+          "hours",
+          "phone-number",
+          "parking-and-access"
+        ]
+      },
+      "customerExpectations": [
+        "Up-to-date class timetable and studio hours",
+        "Transparent membership pricing and cancellation/freeze terms",
+        "Introductory trial or consultation offer",
+        "Qualified coaches and welcoming beginner guidance"
+      ],
+      "conversionRequirements": [
+        "Book a free trial / intro pass flow",
+        "Online membership signup",
+        "Direct studio contact"
+      ],
+      "trustRequirements": [
+        "Certified trainers and fitness qualifications",
+        "Clear membership cancellation terms (no hidden traps)",
+        "Real member reviews",
+        "Facility safety and cleanliness standards"
+      ],
+      "industryContentRequirements": [
+        "Beginner vs. advanced class descriptions",
+        "What to bring and first-visit guide",
+        "Personal training vs. group class options"
+      ]
+    },
+    {
+      "id": "recruitment",
+      "name": "Recruitment",
+      "industryGroup": "HR & Staffing",
+      "businessModel": "B2B Staffing & Candidate Placement Agency",
+      "keywords": [
+        "recruitment",
+        "staffing agency",
+        "jobs",
+        "talent acquisition",
+        "executive search",
+        "temp staffing",
+        "hiring",
+        "careers"
+      ],
+      "essentialPages": [
+        "home",
+        "job-board",
+        "for-employers",
+        "for-candidates",
+        "specialisms-industries",
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "submit-resume",
+        "submit-vacancy",
+        "team-consultants",
+        "reviews-case-studies",
+        "blog-salary-guides"
+      ],
+      "conditionalPages": [
+        "locations",
+        "contractor-portal",
+        "diversity-inclusion"
+      ],
+      "optionalPages": [
+        "resources",
+        "events",
+        "faqs"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "dual-audience-hero-employers-and-candidates",
+          "industry-specialisms",
+          "featured-jobs",
+          "hire-talent-cta",
+          "credibility-metrics"
+        ],
+        "for-employers": [
+          "hiring-models",
+          "process-and-timelines",
+          "submit-vacancy-cta"
+        ],
+        "contact": [
+          "employer-and-candidate-routing",
+          "office-addresses",
+          "phone-number",
+          "email-address"
+        ]
+      },
+      "customerExpectations": [
+        "Clear split journeys for Employers vs. Job Seekers",
+        "Active, searchable job listings with location and type",
+        "Industry specializations and hiring models (perm, contract, exec)",
+        "Privacy handling of CVs and personal data"
+      ],
+      "conversionRequirements": [
+        "Submit a vacancy form for employers",
+        "Apply for job / register CV form for candidates",
+        "Direct recruiter contact"
+      ],
+      "trustRequirements": [
+        "Strict candidate privacy and data-handling policy",
+        "Recruitment industry association memberships",
+        "Named specialist recruiters",
+        "Client and candidate testimonials"
+      ],
+      "industryContentRequirements": [
+        "Salary guides and market insights",
+        "Candidate interview and resume advice",
+        "Employer hiring methodology and guarantees"
+      ]
+    },
+    {
+      "id": "financial-services",
+      "name": "Financial Services",
+      "industryGroup": "Finance, Accounting & Wealth",
+      "businessModel": "B2B / B2C Regulated Advisory & Accounting",
+      "keywords": [
+        "financial services",
+        "accounting",
+        "tax accountant",
+        "wealth management",
+        "financial advisor",
+        "mortgage broker",
+        "bookkeeping",
+        "cpa"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "about",
+        "team-advisors",
+        "contact",
+        "book-consultation",
+        "privacy-policy",
+        "terms-and-conditions",
+        "regulatory-disclosures"
+      ],
+      "recommendedPages": [
+        "who-we-help",
+        "how-it-works",
+        "faqs",
+        "resources-blog",
+        "reviews"
+      ],
+      "conditionalPages": [
+        "pricing-or-fee-guide",
+        "locations",
+        "client-portal",
+        "careers"
+      ],
+      "optionalPages": [
+        "calculators",
+        "case-studies",
+        "events"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "trust-led-hero",
+          "core-advisory-services",
+          "licensing-and-credentials",
+          "consultation-cta",
+          "client-types"
+        ],
+        "regulatory-disclosures": [
+          "licence-numbers",
+          "general-advice-warning",
+          "complaints-process"
+        ],
+        "contact": [
+          "consultation-form",
+          "office-address",
+          "phone-number",
+          "business-hours",
+          "privacy-and-disclaimer-note"
+        ]
+      },
+      "customerExpectations": [
+        "Clear licensing, CPA/CA/AFSL/SEC/FCA credentials as applicable",
+        "Transparent fee structure (fixed-fee, retainer, commission disclosure)",
+        "Who the firm serves (individuals, SMEs, SMSF, corporate)",
+        "Regulatory disclaimers and complaints procedures"
+      ],
+      "conversionRequirements": [
+        "Book an initial consultation form",
+        "Direct office phone and email",
+        "Clear pre-meeting preparation guidance"
+      ],
+      "trustRequirements": [
+        "Official licence and registration numbers",
+        "Financial Services Guide / regulatory disclosures",
+        "Named qualified advisors",
+        "Data security and confidentiality commitments"
+      ],
+      "industryContentRequirements": [
+        "Tax, advisory, bookkeeping, lending, or wealth service breakdowns",
+        "Plain-English compliance and fee explanations",
+        "Timely regulatory or tax-year guides"
+      ]
+    },
+    {
+      "id": "legal-services",
+      "name": "Legal Services",
+      "industryGroup": "Law & Legal Practice",
+      "businessModel": "Law Firm / Legal Representation",
+      "keywords": [
+        "law firm",
+        "lawyer",
+        "attorney",
+        "solicitor",
+        "family law",
+        "conveyancing",
+        "commercial law",
+        "litigation",
+        "legal advice"
+      ],
+      "essentialPages": [
+        "home",
+        "practice-areas",
+        "individual-practice-area-pages",
+        "lawyers-team",
+        "about",
+        "contact",
+        "book-consultation",
+        "privacy-policy",
+        "terms-and-conditions",
+        "legal-disclaimer"
+      ],
+      "recommendedPages": [
+        "fees-and-costs",
+        "faqs",
+        "locations",
+        "reviews-or-results",
+        "insights-blog"
+      ],
+      "conditionalPages": [
+        "careers",
+        "pro-bono",
+        "languages-supported"
+      ],
+      "optionalPages": [
+        "resources",
+        "events",
+        "media"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "authoritative-practice-hero",
+          "practice-areas-grid",
+          "attorney-credentials",
+          "consultation-cta",
+          "office-locations"
+        ],
+        "lawyers-team": [
+          "admissions-and-bar-credentials",
+          "practice-focus",
+          "experience"
+        ],
+        "contact": [
+          "confidential-inquiry-form",
+          "office-address",
+          "phone-number",
+          "hours",
+          "no-attorney-client-relationship-disclaimer"
+        ]
+      },
+      "customerExpectations": [
+        "Clear practice areas and jurisdiction coverage",
+        "Lawyer admissions, experience, and specialization",
+        "Fee transparency (fixed fee, hourly, initial consultation cost)",
+        "Confidential inquiry process with legal disclaimer"
+      ],
+      "conversionRequirements": [
+        "Confidential case evaluation / consultation form",
+        "Direct reception phone number",
+        "Urgent legal assistance instructions where relevant"
+      ],
+      "trustRequirements": [
+        "Law society / bar admission credentials",
+        "Explicit legal disclaimer (website content is not legal advice)",
+        "Confidentiality and privacy policy",
+        "Accurate, compliant client feedback"
+      ],
+      "industryContentRequirements": [
+        "Dedicated pages for each practice area",
+        "Process timelines and what to expect in first consultation",
+        "Jurisdiction-specific legal FAQs"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "industryGroup": "Industrial & Production",
+      "businessModel": "B2B OEM / Custom / Industrial Manufacturing",
+      "keywords": [
+        "manufacturing",
+        "cnc machining",
+        "injection molding",
+        "metal fabrication",
+        "oem manufacturer",
+        "industrial production",
+        "factory"
+      ],
+      "essentialPages": [
+        "home",
+        "capabilities-and-services",
+        "products-or-parts",
+        "industries-served",
+        "quality-and-certifications",
+        "request-for-quote",
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "equipment-and-facility",
+        "case-studies",
+        "resources-specs",
+        "faqs"
+      ],
+      "conditionalPages": [
+        "locations",
+        "careers",
+        "sustainability"
+      ],
+      "optionalPages": [
+        "news-blog",
+        "distributors",
+        "gallery"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "manufacturing-capability-hero",
+          "processes-and-materials",
+          "quality-certifications",
+          "rfq-cta",
+          "industries-served"
+        ],
+        "quality-and-certifications": [
+          "iso-certifications",
+          "inspection-standards",
+          "traceability"
+        ],
+        "contact": [
+          "rfq-form-with-spec-fields",
+          "plant-address",
+          "sales-phone",
+          "email-address",
+          "lead-time-expectations"
+        ]
+      },
+      "customerExpectations": [
+        "Exact processes, tolerances, materials, and production volumes (MOQ)",
+        "ISO / quality management certifications",
+        "Lead times, prototyping vs. mass production capabilities",
+        "Ability to submit specs/drawings for RFQ"
+      ],
+      "conversionRequirements": [
+        "Request for Quote (RFQ) form with material/volume/spec fields",
+        "Direct engineering sales phone and email",
+        "Clear NDA availability"
+      ],
+      "trustRequirements": [
+        "ISO 9001 / AS9100 / industry certifications",
+        "Quality assurance and testing documentation",
+        "Facility and machinery transparency",
+        "B2B client case studies"
+      ],
+      "industryContentRequirements": [
+        "Process capability pages and material specifications",
+        "Design-for-manufacturing (DFM) guidelines",
+        "Packaging, logistics, and compliance info"
+      ]
+    },
+    {
+      "id": "b2b-services",
+      "name": "B2B Services",
+      "industryGroup": "Commercial & Enterprise Services",
+      "businessModel": "B2B Managed / Operational Service Provider",
+      "keywords": [
+        "b2b services",
+        "managed services",
+        "msp",
+        "it support",
+        "outsourcing",
+        "enterprise solutions",
+        "business services",
+        "sla"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "solutions-or-industries",
+        "case-studies",
+        "about",
+        "contact",
+        "book-consultation",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "how-it-works",
+        "pricing-or-engagement-models",
+        "faqs",
+        "resources-blog",
+        "reviews"
+      ],
+      "conditionalPages": [
+        "security-compliance",
+        "locations",
+        "careers",
+        "client-support"
+      ],
+      "optionalPages": [
+        "partners",
+        "webinars",
+        "roi-calculator"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "business-outcome-hero",
+          "core-b2b-services",
+          "client-logos-and-metrics",
+          "consultation-cta",
+          "sla-and-reliability"
+        ],
+        "services": [
+          "deliverables",
+          "onboarding-process",
+          "sla-expectations",
+          "consultation-cta"
+        ],
+        "contact": [
+          "b2b-inquiry-form",
+          "business-phone",
+          "email-address",
+          "response-sla",
+          "office-location"
+        ]
+      },
+      "customerExpectations": [
+        "Clear ICP (company size and industry fit)",
+        "Defined deliverables, onboarding timeline, and SLAs",
+        "Quantified ROI or case study proof",
+        "Transparent engagement and pricing model"
+      ],
+      "conversionRequirements": [
+        "Book a discovery call / request proposal form",
+        "Direct sales phone and email",
+        "Clear next-step expectations"
+      ],
+      "trustRequirements": [
+        "Enterprise security/compliance posture",
+        "Verified client case studies and testimonials",
+        "Named leadership team",
+        "Clear contract and SLA terms"
+      ],
+      "industryContentRequirements": [
+        "Role- and industry-specific solution pages",
+        "Onboarding and implementation methodology",
+        "Procurement/security FAQ"
+      ]
+    },
+    {
+      "id": "marketplaces",
+      "name": "Marketplaces",
+      "industryGroup": "Two-Sided Digital Platforms",
+      "businessModel": "Multi-Vendor / Two-Sided Marketplace",
+      "keywords": [
+        "marketplace",
+        "multi-vendor",
+        "buyers and sellers",
+        "list your business",
+        "browse listings",
+        "providers",
+        "platform"
+      ],
+      "essentialPages": [
+        "home",
+        "browse-listings",
+        "category-pages",
+        "how-it-works",
+        "for-sellers-or-providers",
+        "trust-and-safety",
+        "help-support",
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "pricing-and-fees",
+        "faqs",
+        "reviews",
+        "dispute-resolution",
+        "blog"
+      ],
+      "conditionalPages": [
+        "locations-cities",
+        "enterprise-partners",
+        "careers"
+      ],
+      "optionalPages": [
+        "community",
+        "mobile-app",
+        "press"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "search-and-discovery-hero",
+          "top-categories",
+          "buyer-and-seller-value-props",
+          "trust-guarantees",
+          "dual-ctas"
+        ],
+        "for-sellers-or-providers": [
+          "fee-structure",
+          "payout-schedule",
+          "onboarding-steps",
+          "apply-or-list-cta"
+        ],
+        "trust-and-safety": [
+          "verification-process",
+          "payment-protection",
+          "dispute-resolution"
+        ]
+      },
+      "customerExpectations": [
+        "Clear dual value proposition for both buyers and sellers",
+        "Transparent marketplace commission/fee structure",
+        "Verification, buyer protection, and dispute policies",
+        "Fast search and category navigation"
+      ],
+      "conversionRequirements": [
+        "Buyer search/browse/book flow",
+        "Seller/provider onboarding signup flow",
+        "Accessible support center"
+      ],
+      "trustRequirements": [
+        "Identity/vendor vetting disclosure",
+        "Escrow or payment protection terms",
+        "Review moderation policy",
+        "Clear dispute and refund rules"
+      ],
+      "industryContentRequirements": [
+        "Separate buyer and seller FAQs",
+        "Fee and payout documentation",
+        "Community guidelines and prohibited listings"
+      ]
+    },
+    {
+      "id": "corporate-websites",
+      "name": "Corporate Websites",
+      "industryGroup": "Enterprise & Holding Groups",
+      "businessModel": "Corporate Brand / Multi-Division Organization",
+      "keywords": [
+        "corporate",
+        "enterprise",
+        "group",
+        "holding company",
+        "investor relations",
+        "esg",
+        "sustainability",
+        "governance",
+        "leadership"
+      ],
+      "essentialPages": [
+        "home",
+        "about",
+        "business-divisions-or-solutions",
+        "leadership-and-governance",
+        "news-and-media",
+        "careers",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "sustainability-esg",
+        "locations-global",
+        "ethics-and-compliance",
+        "partners"
+      ],
+      "conditionalPages": [
+        "investor-relations",
+        "annual-reports",
+        "suppliers"
+      ],
+      "optionalPages": [
+        "history-timeline",
+        "brand-assets",
+        "faqs"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "corporate-purpose-hero",
+          "business-divisions",
+          "key-figures-and-footprint",
+          "latest-news",
+          "careers-and-contact-links"
+        ],
+        "leadership-and-governance": [
+          "board-and-executives",
+          "governance-policies",
+          "compliance-commitments"
+        ],
+        "contact": [
+          "department-routing",
+          "headquarters-address",
+          "media-contact",
+          "investor-or-general-inquiry"
+        ]
+      },
+      "customerExpectations": [
+        "Clear corporate structure, mission, and operating divisions",
+        "Executive leadership and governance transparency",
+        "Press/media kit and official announcements",
+        "Careers portal and global office directory"
+      ],
+      "conversionRequirements": [
+        "Department-routed contact form (general, media, partnerships, careers)",
+        "Headquarters and regional office directory",
+        "Press/IR download access"
+      ],
+      "trustRequirements": [
+        "Corporate governance, ethics, and whistleblowing policies",
+        "ESG/sustainability reporting",
+        "Official legal entity and registration details",
+        "Accessible compliance documents"
+      ],
+      "industryContentRequirements": [
+        "Division/brand overview pages",
+        "Newsroom and press releases",
+        "Modern slavery / compliance statements where applicable"
+      ]
+    },
+    {
+      "id": "personal-portfolios",
+      "name": "Personal Portfolios",
+      "industryGroup": "Independent Creators & Professionals",
+      "businessModel": "Freelancer / Consultant / Creative Individual",
+      "keywords": [
+        "portfolio",
+        "freelancer",
+        "designer",
+        "developer",
+        "personal website",
+        "hire me",
+        "resume",
+        "selected work"
+      ],
+      "essentialPages": [
+        "home",
+        "work-projects",
+        "about",
+        "contact",
+        "privacy-policy"
+      ],
+      "recommendedPages": [
+        "services",
+        "resume-cv",
+        "writing-blog",
+        "testimonials"
+      ],
+      "conditionalPages": [
+        "case-studies",
+        "speaking",
+        "uses-tools"
+      ],
+      "optionalPages": [
+        "now",
+        "newsletter",
+        "terms-and-conditions"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "clear-role-and-value-headline",
+          "selected-projects-showcase",
+          "availability-status",
+          "contact-cta"
+        ],
+        "work-projects": [
+          "project-context",
+          "role-and-contributions",
+          "outcomes-or-links"
+        ],
+        "contact": [
+          "contact-form-or-direct-email",
+          "social-and-github-linkedin-links",
+          "availability-and-timezone"
+        ]
+      },
+      "customerExpectations": [
+        "Immediate clarity on specialty, skills, and availability",
+        "Curated projects explaining the individual's specific role",
+        "Simple, low-friction way to get in touch",
+        "Authentic voice without bloated filler"
+      ],
+      "conversionRequirements": [
+        "Direct email or lightweight inquiry form",
+        "Links to verified profiles (LinkedIn, GitHub, Dribbble, etc.)",
+        "Clear hire/booking availability"
+      ],
+      "trustRequirements": [
+        "Real work samples with clear role attribution",
+        "Client or colleague testimonials",
+        "Accurate bio and location/timezone"
+      ],
+      "industryContentRequirements": [
+        "3-6 deep project walkthroughs",
+        "Concise services or collaboration overview",
+        "Updated bio and resume/experience summary"
+      ]
+    },
+    {
+      "id": "non-profit-organizations",
+      "name": "Non-Profit Organizations",
+      "industryGroup": "Charity & Social Impact",
+      "businessModel": "Donor-Funded / Grant-Funded Non-Profit",
+      "keywords": [
+        "non-profit",
+        "nonprofit",
+        "charity",
+        "donate",
+        "foundation",
+        "volunteer",
+        "impact report",
+        "social impact"
+      ],
+      "essentialPages": [
+        "home",
+        "mission-and-about",
+        "programs-and-impact",
+        "donate",
+        "get-involved-volunteer",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "annual-reports-financials",
+        "stories-news",
+        "events",
+        "partners-sponsors",
+        "faqs"
+      ],
+      "conditionalPages": [
+        "grant-applications",
+        "careers",
+        "chapters-locations"
+      ],
+      "optionalPages": [
+        "shop-merch",
+        "newsletter",
+        "resources"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "mission-driven-hero",
+          "measurable-impact-stats",
+          "core-programs",
+          "prominent-donate-cta",
+          "volunteer-and-partner-paths"
+        ],
+        "donate": [
+          "one-time-and-monthly-options",
+          "impact-per-amount",
+          "tax-deductibility-info",
+          "secure-payment-assurance"
+        ],
+        "contact": [
+          "general-and-donor-inquiry-form",
+          "registered-address",
+          "phone-number",
+          "email-address",
+          "charity-registration-number"
+        ]
+      },
+      "customerExpectations": [
+        "Clear mission, beneficiaries, and measurable outcomes",
+        "Transparent financial stewardship and annual reports",
+        "Simple one-time and recurring donation flow with tax-deductibility info",
+        "Clear ways to volunteer or partner"
+      ],
+      "conversionRequirements": [
+        "Frictionless Donate CTA in header and hero",
+        "Volunteer signup form",
+        "Corporate partnership / newsletter signup"
+      ],
+      "trustRequirements": [
+        "Registered charity / 501(c)(3) / ACNC registration number",
+        "Published annual and financial reports",
+        "Board and governance transparency",
+        "Donor privacy policy"
+      ],
+      "industryContentRequirements": [
+        "Program descriptions and beneficiary stories",
+        "How donations are allocated",
+        "Tax receipt and recurring-gift management FAQs"
+      ]
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "industryGroup": "Creative & Visual Services",
+      "businessModel": "Event, Portrait, Wedding or Commercial Photography",
+      "keywords": [
+        "photography",
+        "photographer",
+        "wedding photography",
+        "portrait studio",
+        "headshots",
+        "commercial photography",
+        "photo gallery"
+      ],
+      "essentialPages": [
+        "home",
+        "portfolio-galleries",
+        "services-and-packages",
+        "about",
+        "contact-and-booking",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "pricing-investment",
+        "reviews",
+        "how-it-works",
+        "blog-recent-shoots"
+      ],
+      "conditionalPages": [
+        "client-proofing-portal",
+        "locations-travel",
+        "studio-info"
+      ],
+      "optionalPages": [
+        "gift-vouchers",
+        "print-shop",
+        "albums"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "signature-visual-hero",
+          "photography-specialties",
+          "curated-portfolio-preview",
+          "booking-inquiry-cta",
+          "client-testimonials"
+        ],
+        "portfolio-galleries": [
+          "categorized-high-res-galleries",
+          "consistent-editing-style",
+          "fast-loading-images"
+        ],
+        "contact-and-booking": [
+          "date-and-event-inquiry-form",
+          "email-address",
+          "phone-number",
+          "location-and-travel-radius",
+          "response-time"
+        ]
+      },
+      "customerExpectations": [
+        "Fast-loading, curated galleries demonstrating consistent style",
+        "Starting investment or package overview",
+        "Clear turnaround times, deliverables, and usage rights",
+        "Photographer personality and shooting approach"
+      ],
+      "conversionRequirements": [
+        "Availability / booking inquiry form with date and shoot type",
+        "Direct email and phone",
+        "Clear consultation next step"
+      ],
+      "trustRequirements": [
+        "Real full-gallery consistency (not stock photos)",
+        "Clear licensing, rescheduling, and backup-equipment policies",
+        "Verified client reviews"
+      ],
+      "industryContentRequirements": [
+        "Specialty pages (weddings, portraits, commercial, events)",
+        "What to wear / session prep guide",
+        "Deliverables, editing turnaround, and print rights"
+      ]
+    },
+    {
+      "id": "event-management",
+      "name": "Event Management",
+      "industryGroup": "Events & Production",
+      "businessModel": "Corporate, Wedding & Live Event Planning",
+      "keywords": [
+        "event management",
+        "event planner",
+        "corporate events",
+        "conference planning",
+        "wedding planner",
+        "event production",
+        "av production"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "portfolio-past-events",
+        "about",
+        "contact",
+        "get-a-quote",
+        "faqs",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "how-it-works",
+        "reviews",
+        "venues-and-partners",
+        "case-studies",
+        "blog"
+      ],
+      "conditionalPages": [
+        "packages",
+        "locations",
+        "careers"
+      ],
+      "optionalPages": [
+        "gallery",
+        "sustainability",
+        "resources"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "event-showcase-hero",
+          "event-types-supported",
+          "past-event-highlights",
+          "plan-your-event-cta",
+          "client-testimonials"
+        ],
+        "portfolio-past-events": [
+          "event-scale",
+          "visual-documentation",
+          "client-objective-and-execution"
+        ],
+        "contact": [
+          "event-brief-form",
+          "event-date-and-guest-count-fields",
+          "phone-number",
+          "email-address",
+          "response-time"
+        ]
+      },
+      "customerExpectations": [
+        "Proof of delivered events matching target scale (corporate, gala, wedding, conference)",
+        "Clear scope (end-to-end planning, AV/production, styling, day-of coordination)",
+        "Transparent budgeting and vendor coordination process",
+        "Responsive inquiry handling"
+      ],
+      "conversionRequirements": [
+        "Event brief / consultation form (date, guest count, venue/city, budget range)",
+        "Direct phone and email",
+        "Clear discovery call booking"
+      ],
+      "trustRequirements": [
+        "Public liability and event insurance",
+        "Verified client testimonials and corporate logos",
+        "Real event photography",
+        "Clear contingency and cancellation policies"
+      ],
+      "industryContentRequirements": [
+        "Service pages by event type",
+        "Planning timeline and milestone breakdown",
+        "Vendor, AV, and logistics management capabilities"
+      ]
+    },
+    {
+      "id": "professional-services",
+      "name": "Professional Services",
+      "industryGroup": "General B2B & Specialist Firms",
+      "businessModel": "Expertise-Led Advisory & Specialist Firm",
+      "keywords": [
+        "professional services",
+        "architecture",
+        "engineering firm",
+        "hr consultancy",
+        "pr agency",
+        "valuations",
+        "surveying",
+        "advisory"
+      ],
+      "essentialPages": [
+        "home",
+        "services",
+        "individual-service-pages",
+        "about",
+        "team",
+        "case-studies-or-experience",
+        "contact",
+        "privacy-policy",
+        "terms-and-conditions"
+      ],
+      "recommendedPages": [
+        "industries",
+        "how-it-works",
+        "reviews",
+        "insights-blog",
+        "faqs"
+      ],
+      "conditionalPages": [
+        "locations",
+        "accreditations",
+        "careers"
+      ],
+      "optionalPages": [
+        "resources",
+        "events",
+        "news"
+      ],
+      "requiredPageSections": {
+        "home": [
+          "expertise-positioning-hero",
+          "core-services",
+          "team-credentials-and-experience",
+          "case-studies",
+          "consultation-cta"
+        ],
+        "team": [
+          "qualifications",
+          "industry-memberships",
+          "areas-of-expertise"
+        ],
+        "contact": [
+          "consultation-form",
+          "office-address",
+          "phone-number",
+          "email-address",
+          "business-hours"
+        ]
+      },
+      "customerExpectations": [
+        "Clear explanation of specialist services and client fit",
+        "Named qualified professionals and industry accreditations",
+        "Demonstrated project experience or case studies",
+        "Clear engagement and fee process"
+      ],
+      "conversionRequirements": [
+        "Consultation or proposal request form",
+        "Direct office phone and email",
+        "Clear response timeframe"
+      ],
+      "trustRequirements": [
+        "Professional body memberships and licences",
+        "Professional indemnity insurance where applicable",
+        "Named leadership team",
+        "Client testimonials"
+      ],
+      "industryContentRequirements": [
+        "Detailed service capability pages",
+        "Client engagement process",
+        "Original insights demonstrating domain authority"
+      ]
+    }
+  ]
+}

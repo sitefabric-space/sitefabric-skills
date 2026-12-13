@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "repository": "sitefabric-space/sitefabric-skills",
+  "version": "1.0.0",
+  "installAllCommand": "npx skills add sitefabric-space/sitefabric-skills",
+  "installAntigravityGlobalCommand": "npx skills add sitefabric-space/sitefabric-skills --skill '*' -a antigravity -g -y",
+  "skills": [
+    {
+      "name": "sitefabric",
+      "invocation": "/sitefabric",
+      "description": "Main entry point and orchestrator for SiteFabric AI operations (/sitefabric). Use when the user asks to audit a website, check missing pages, review website content, identify SEO issues, analyze a SiteFabric or standalone website project, or coordinate multi-step SiteFabric workflows across Standalone, MCP, and CLI modes.",
+      "path": "skills/sitefabric",
+      "entry": "skills/sitefabric/SKILL.md",
+      "installCommand": "npx skills add sitefabric-space/sitefabric-skills --skill sitefabric",
+      "executionModes": [
+        "standalone",
+        "mcp-optional",
+        "cli-optional"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/execution-modes.md",
+        "references/skill-routing.md"
+      ]
+    },
+    {
+      "name": "sitefabric-website-audit",
+      "invocation": "/sitefabric-website-audit",
+      "description": "Comprehensive website completeness audit (/sitefabric-website-audit) across 40+ business categories. Use when analyzing any business website for missing pages, page section completeness, content quality, SEO and local SEO readiness, conversion readiness, trust policies, deterministic scoring, 14-file report generation, or comparing historical audits. Works standalone without a SiteFabric account, with optional MCP and CLI enrichment.",
+      "path": "skills/sitefabric-website-audit",
+      "entry": "skills/sitefabric-website-audit/SKILL.md",
+      "installCommand": "npx skills add sitefabric-space/sitefabric-skills --skill sitefabric-website-audit",
+      "executionModes": [
+        "standalone",
+        "mcp-optional",
+        "cli-optional"
+      ],
+      "files": [
+        "SKILL.md",
+        "examples/fictional-audit-summary.md",
+        "examples/sample-score-breakdown.json",
+        "references/business-discovery.md",
+        "references/content-and-quality-audits.md",
+        "references/invocation-modes.md",
+        "references/optional-skill-integrations.md",
+        "references/page-section-requirements.md",
+        "references/website-inventory.md",
+        "registries/business-categories.json",
+        "schemas/business-categories.schema.json",
+        "schemas/business-profile.schema.json",
+        "schemas/finding.schema.json",
+        "schemas/priority-actions.schema.json",
+        "schemas/score-breakdown.schema.json",
+        "schemas/website-completeness-report.schema.json",
+        "scripts/compare-audits.mjs",
+        "scripts/discover-project.mjs",
+        "scripts/generate-report.mjs",
+        "scripts/run-audit.mjs",
+        "scripts/score-audit.mjs",
+        "templates/executive-summary.md",
+        "templates/implementation-plan.md",
+        "templates/website-completeness-report.md"
+      ]
+    }
+  ]
+}

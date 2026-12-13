@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "totalScore": 67.5,
+  "maxPossibleScore": 100,
+  "verificationCoverage": {
+    "verifiedChecks": 16,
+    "applicableChecks": 18,
+    "unverifiedChecks": 2,
+    "percentage": 88.89
+  },
+  "counts": {
+    "PASS": 10,
+    "PARTIAL": 4,
+    "FAIL": 2,
+    "NOT_APPLICABLE": 1,
+    "UNVERIFIED": 2
+  },
+  "categories": [
+    { "id": "essential_pages", "label": "Essential page availability", "weight": 20, "earnedPoints": 13.33, "applicableChecks": 3, "verifiedChecks": 3 },
+    { "id": "business_specific_pages", "label": "Business-specific page coverage", "weight": 15, "earnedPoints": 10, "applicableChecks": 3, "verifiedChecks": 3 },
+    { "id": "content_depth", "label": "Content depth and relevance", "weight": 15, "earnedPoints": 10, "applicableChecks": 3, "verifiedChecks": 3 },
+    { "id": "page_completeness", "label": "Individual page completeness", "weight": 10, "earnedPoints": 5, "applicableChecks": 2, "verifiedChecks": 2 },
+    { "id": "contact_info", "label": "Contact and business information", "weight": 10, "earnedPoints": 7.5, "applicableChecks": 2, "verifiedChecks": 2 },
+    { "id": "seo_readiness", "label": "SEO readiness", "weight": 10, "earnedPoints": 6.67, "applicableChecks": 3, "verifiedChecks": 2 },
+    { "id": "conversion_readiness", "label": "Conversion readiness", "weight": 10, "earnedPoints": 7.5, "applicableChecks": 2, "verifiedChecks": 2 },
+    { "id": "trust_policy", "label": "Trust and policy information", "weight": 5, "earnedPoints": 2.5, "applicableChecks": 2, "verifiedChecks": 1 },
+    { "id": "navigation_linking", "label": "Navigation and internal linking", "weight": 5, "earnedPoints": 5, "applicableChecks": 1, "verifiedChecks": 1 }
+  ],
+  "criticalIssues": [
+    {
+      "id": "SF-AUD-PAGE-MISSING-PRIVACY-POLICY",
+      "title": "Missing Privacy Policy page while collecting personal data",
+      "category": "trust_policy",
+      "severity": "critical"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sitefabric.space/schemas/priority-actions.schema.json",
+  "title": "SiteFabric Audit Priority Actions",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "actions"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["findingId", "priority", "title", "impact", "effort", "category", "recommendation"],
+        "properties": {
+          "findingId": { "type": "string", "pattern": "^SF-AUD-[A-Z0-9-]+$" },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+          "title": { "type": "string" },
+          "impact": { "type": "string", "enum": ["high", "medium", "low"] },
+          "effort": { "type": "string", "enum": ["low", "medium", "high"] },
+          "category": { "type": "string" },
+          "recommendation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

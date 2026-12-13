@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/sitefabric-space/sitefabric-skills/blob/main/SECURITY.md
+    about: Please do not report security vulnerabilities via public issues. Follow SECURITY.md instead.
+  - name: SiteFabric MCP Server Issues
+    url: https://github.com/sitefabric-space/sitefabric-mcp/issues
+    about: Report issues specific to the SiteFabric MCP server or plugin manifests.

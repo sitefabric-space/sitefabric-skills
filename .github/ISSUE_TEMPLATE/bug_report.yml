@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a bug in a SiteFabric skill, registry, scoring rule, or script.
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Affected Skill or Component
+      placeholder: e.g., sitefabric-website-audit, sitefabric, validate-skills.mjs
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Agent & Runtime Environment
+      placeholder: e.g., Google Antigravity, Claude Code, Node.js 22.x, macOS
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the unexpected behavior clearly. Never include credentials or private customer data.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Install skill with `npx skills add sitefabric-space/sitefabric-skills`
+        2. Run `/sitefabric-website-audit ...`
+        3. Observe error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
