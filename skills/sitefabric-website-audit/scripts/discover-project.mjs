@@ -437,6 +437,65 @@ export function discoverProject(projectDir) {
     fs.existsSync(path.join(absDir, "public/robots.txt")) ||
     allFiles.some((f) => /robots\.(js|ts|txt)$/i.test(path.basename(f)));
 
+  // Favicon & social link preview (Open Graph / Twitter Card) detection
+  const docFiles = allFiles.filter((f) => /^(_document|_app)\.(jsx?|tsx?)$/i.test(path.basename(f)));
+  const metaInspectionSource = [
+    sharedSource,
+    ...docFiles.map((f) => fs.readFileSync(f, "utf8")),
+    ...pages.map((p) => fs.readFileSync(p.filePath, "utf8"))
+  ].join("\n");
+
+  const faviconFileMatches = allFiles
+    .filter((f) => {
+      const rel = path.relative(absDir, f).replace(/\\/g, "/");
+      return /^(public\/)?(favicon\.(ico|svg|png)|apple-touch-icon\.png)$|^(src\/)?app\/(favicon\.ico|icon\.(ico|png|svg|jpe?g|tsx?|jsx?)|apple-icon\.(png|jpe?g|tsx?|jsx?))$/i.test(
+        rel
+      );
+    })
+    .map((f) => path.relative(absDir, f).replace(/\\/g, "/"));
+
+  const hasFaviconTagOrMeta =
+    /<link[^>]+rel=["'](?:shortcut\s+icon|icon|apple-touch-icon)["'][^>]*>/i.test(metaInspectionSource) ||
+    /\bicons\s*:\s*\{[^}]*\b(icon|apple|shortcut)\b/is.test(metaInspectionSource);
+
+  const hasFavicon = faviconFileMatches.length > 0 || hasFaviconTagOrMeta;
+
+  const hasOgImageFile = allFiles.some((f) => {
+    const rel = path.relative(absDir, f).replace(/\\/g, "/");
+    return /^(src\/)?app\/(.*\/)?opengraph-image\.(png|jpe?g|webp|gif|tsx?|jsx?)$/i.test(rel);
+  });
+  const hasTwitterImageFile = allFiles.some((f) => {
+    const rel = path.relative(absDir, f).replace(/\\/g, "/");
+    return /^(src\/)?app\/(.*\/)?twitter-image\.(png|jpe?g|webp|gif|tsx?|jsx?)$/i.test(rel);
+  });
+
+  const hasOpenGraph =
+    /\bopenGraph\s*:\s*\{/i.test(metaInspectionSource) ||
+    /<meta[^>]+property=["']og:(title|description|image|type|url)["'][^>]*>/i.test(metaInspectionSource) ||
+    hasOgImageFile;
+
+  const hasOgImage =
+    /\bopenGraph\s*:\s*\{[\s\S]{0,1200}?\bimages\s*:/i.test(metaInspectionSource) ||
+    /<meta[^>]+property=["']og:image["'][^>]*>/i.test(metaInspectionSource) ||
+    hasOgImageFile;
+
+  const hasTwitterCard =
+    /\btwitter\s*:\s*\{/i.test(metaInspectionSource) ||
+    /<meta[^>]+name=["']twitter:(card|title|description|image)["'][^>]*>/i.test(metaInspectionSource) ||
+    hasTwitterImageFile;
+
+  const linkPreview = {
+    hasOpenGraph,
+    hasOgImage,
+    hasTwitterCard
+  };
+
+  const favicon = {
+    present: hasFavicon,
+    files: faviconFileMatches,
+    hasMetadataOrLinkTag: hasFaviconTagOrMeta
+  };
+
   // Build corpus for business discovery
   const corpus = [
     sitefabricConfig?.name ?? "",
@@ -594,6 +653,9 @@ export function discoverProject(projectDir) {
     orphanPages,
     hasSitemap,
     hasRobots,
+    hasFavicon,
+    favicon,
+    linkPreview,
     crmFormsConfigured: Array.isArray(sitefabricConfig?.forms) && sitefabricConfig.forms.length > 0
   };
 }

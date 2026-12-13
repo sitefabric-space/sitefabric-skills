@@ -214,3 +214,81 @@ test("8. Standalone execution works outside the source repository with zero exte
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("9. Favicon and social link preview (Open Graph & Twitter Card) checks detect present vs missing", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-favicon-og-"));
+  const missingSite = path.join(tmpDir, "missing-site");
+  const completeSite = path.join(tmpDir, "complete-site");
+  const outRoot = path.join(tmpDir, "out");
+
+  try {
+    // Project missing favicon & link previews
+    fs.mkdirSync(path.join(missingSite, "app"), { recursive: true });
+    fs.writeFileSync(
+      path.join(missingSite, "app/page.tsx"),
+      `export const metadata = { title: "Acme SaaS", description: "Cloud software for teams." };
+       export default function Home() { return <main><h1>Acme SaaS</h1><p>Cloud software platform for teams.</p></main>; }`,
+      "utf8"
+    );
+
+    const discMissing = discoverProject(missingSite);
+    assert.equal(discMissing.hasFavicon, false);
+    assert.equal(discMissing.linkPreview.hasOpenGraph, false);
+    assert.equal(discMissing.linkPreview.hasOgImage, false);
+    assert.equal(discMissing.linkPreview.hasTwitterCard, false);
+
+    const runMissing = generateAuditReport(discMissing, { timestamp: "2026-12-14T00-01-01", outputRoot: outRoot });
+    const missingReport = JSON.parse(
+      fs.readFileSync(path.join(runMissing.reportDir, "website-completeness-report.json"), "utf8")
+    );
+    assert.ok(
+      missingReport.findings.some((f) => f.id === "SF-AUD-SEO-FAVICON" && f.status === "FAIL"),
+      "Expected SF-AUD-SEO-FAVICON FAIL finding"
+    );
+    assert.ok(
+      missingReport.findings.some((f) => f.id === "SF-AUD-SEO-LINK-PREVIEW" && f.status === "FAIL"),
+      "Expected SF-AUD-SEO-LINK-PREVIEW FAIL finding"
+    );
+
+    // Project with favicon + Open Graph + Twitter Card
+    fs.mkdirSync(path.join(completeSite, "app"), { recursive: true });
+    fs.writeFileSync(path.join(completeSite, "app/icon.png"), "PNG", "utf8");
+    fs.writeFileSync(
+      path.join(completeSite, "app/layout.tsx"),
+      `export const metadata = {
+        icons: { icon: "/icon.png" },
+        openGraph: { title: "Acme", description: "Cloud SaaS", images: [{ url: "https://example.com/og.png" }] },
+        twitter: { card: "summary_large_image", title: "Acme", images: ["https://example.com/og.png"] }
+      };
+      export default function RootLayout({ children }) { return <html><body>{children}</body></html>; }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(completeSite, "app/page.tsx"),
+      `export const metadata = { title: "Acme SaaS", description: "Cloud software for teams." };
+       export default function Home() { return <main><h1>Acme SaaS</h1><p>Cloud software platform for teams.</p></main>; }`,
+      "utf8"
+    );
+
+    const discComplete = discoverProject(completeSite);
+    assert.equal(discComplete.hasFavicon, true);
+    assert.equal(discComplete.linkPreview.hasOpenGraph, true);
+    assert.equal(discComplete.linkPreview.hasOgImage, true);
+    assert.equal(discComplete.linkPreview.hasTwitterCard, true);
+
+    const runComplete = generateAuditReport(discComplete, { timestamp: "2026-12-14T00-01-02", outputRoot: outRoot });
+    const completeReport = JSON.parse(
+      fs.readFileSync(path.join(runComplete.reportDir, "website-completeness-report.json"), "utf8")
+    );
+    assert.ok(
+      !completeReport.findings.some((f) => f.id === "SF-AUD-SEO-FAVICON"),
+      "Expected no SF-AUD-SEO-FAVICON finding when favicon is present"
+    );
+    assert.ok(
+      !completeReport.findings.some((f) => f.id === "SF-AUD-SEO-LINK-PREVIEW"),
+      "Expected no SF-AUD-SEO-LINK-PREVIEW finding when OG + Twitter Card are present"
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

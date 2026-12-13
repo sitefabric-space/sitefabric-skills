@@ -41,6 +41,9 @@ function buildChecksAndFindings(discovery, options = {}) {
     orphanPages,
     hasSitemap,
     hasRobots,
+    hasFavicon = false,
+    favicon = { present: false, files: [], hasMetadataOrLinkTag: false },
+    linkPreview = { hasOpenGraph: false, hasOgImage: false, hasTwitterCard: false },
     crmFormsConfigured
   } = discovery;
 
@@ -292,6 +295,67 @@ function buildChecksAndFindings(discovery, options = {}) {
       affectedPaths: ["/sitemap.xml", "/robots.txt"],
       evidence: "Checked public/ and app/ route files.",
       recommendation: "Provide both sitemap.xml and robots.txt (or configure @sitefabric/next automatic generation).",
+      verified: true
+    });
+  }
+
+  // Favicon & app icon check
+  const faviconPresent = Boolean(hasFavicon || favicon?.present);
+  checks.push({
+    id: "SF-AUD-SEO-FAVICON",
+    category: "seo_readiness",
+    status: faviconPresent ? "PASS" : "FAIL",
+    severity: faviconPresent ? "info" : "medium",
+    title: "Favicon and app icon availability"
+  });
+  if (!faviconPresent) {
+    findings.push({
+      id: "SF-AUD-SEO-FAVICON",
+      category: "seo_readiness",
+      severity: "medium",
+      status: "FAIL",
+      title: "Missing favicon or app icon configuration",
+      description: "Browser tabs, bookmarks, mobile home screens, and search snippets rely on a configured favicon or app icon.",
+      affectedPaths: ["/favicon.ico", "/icon.png"],
+      evidence: "No favicon/icon asset found in public/ or app/ and no icons metadata or <link rel=\"icon\"> tag detected.",
+      recommendation: "Add a favicon asset (e.g., app/icon.png, app/favicon.ico, or public/favicon.ico) and/or configure metadata.icons / <link rel=\"icon\">.",
+      verified: true
+    });
+  }
+
+  // Social link preview (Open Graph & Twitter Card) check
+  const ogPresent = Boolean(linkPreview?.hasOpenGraph);
+  const ogImagePresent = Boolean(linkPreview?.hasOgImage);
+  const twitterPresent = Boolean(linkPreview?.hasTwitterCard);
+  const linkPreviewStatus =
+    ogPresent && ogImagePresent && twitterPresent
+      ? "PASS"
+      : ogPresent || ogImagePresent || twitterPresent
+        ? "PARTIAL"
+        : "FAIL";
+  checks.push({
+    id: "SF-AUD-SEO-LINK-PREVIEW",
+    category: "seo_readiness",
+    status: linkPreviewStatus,
+    severity: linkPreviewStatus === "FAIL" ? "medium" : linkPreviewStatus === "PARTIAL" ? "low" : "info",
+    title: "Social link preview (Open Graph & Twitter Card) metadata"
+  });
+  if (linkPreviewStatus !== "PASS") {
+    findings.push({
+      id: "SF-AUD-SEO-LINK-PREVIEW",
+      category: "seo_readiness",
+      severity: linkPreviewStatus === "FAIL" ? "medium" : "low",
+      status: linkPreviewStatus,
+      title:
+        linkPreviewStatus === "FAIL"
+          ? "Missing social link preview metadata (Open Graph & Twitter Card)"
+          : "Incomplete social link preview metadata (Open Graph / Twitter Card)",
+      description:
+        "Shared links on Slack, X, LinkedIn, WhatsApp, and iMessage require Open Graph (og:title, og:description, og:image) and Twitter Card metadata to render rich previews.",
+      affectedPaths: ["/"],
+      evidence: `openGraph=${ogPresent}, ogImage=${ogImagePresent}, twitterCard=${twitterPresent}.`,
+      recommendation:
+        "Configure openGraph (title, description, images) and twitter (card, title, description, images) metadata in root layout or HTML <head>.",
       verified: true
     });
   }

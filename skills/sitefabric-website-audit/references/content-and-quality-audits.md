@@ -20,7 +20,7 @@ Evaluate every inspected page by **information coverage and customer usefulness*
 ## Additional Audit Dimensions (Module 9.7)
 
 1. **Competitor Content Gap Analysis**: Compare expected category topics and customer expectations against existing site coverage. Mark live competitor crawling `UNVERIFIED` unless competitor URLs were explicitly provided and inspected.
-2. **SEO Completeness**: Unique `<title>` and meta description, single logical `<h1>`, semantic headings, canonical URLs, `sitemap.xml`, `robots.txt`, Open Graph metadata, and JSON-LD structured data.
+2. **SEO Completeness**: Unique `<title>` and meta description, single logical `<h1>`, semantic headings, canonical URLs, `sitemap.xml`, `robots.txt`, favicon / app icons (`app/icon.png`, `favicon.ico`, `metadata.icons`), social link preview metadata (Open Graph `og:title`, `og:description`, `og:image`, and Twitter Card), and JSON-LD structured data.
 3. **Local SEO Completeness** *(when local/regional)*: NAP (Name, Address, Phone) consistency across pages, service area clarity, LocalBusiness schema, local proof.
 4. **Conversion Readiness**: Clear primary CTA above the fold, low-friction forms, clear next steps, phone/email visibility, Thank You confirmation.
 5. **Customer Journey Analysis**: Smooth path from landing → service/product evaluation → trust verification → conversion without dead ends.
