@@ -28,9 +28,22 @@ See [Invocation Modes](./references/invocation-modes.md) for mode-specific behav
 
 ## Step-by-Step Workflow
 
+### 0. Show Live Step-by-Step Progress UI
+
+Whenever the host agent provides a task checklist or live status UI (such as `update_steps` and `update_focus` in Antigravity, or the equivalent task list in other agent clients), **initialize and update the checklist step by step** so the user can see exactly what is being audited in real time:
+
+1. `Detect target website & execution modes`
+2. `Inventory routes, metadata & redirects`
+3. `Check essential & category pages`
+4. `Check favicon, link previews & technical SEO`
+5. `Check contact, conversion & trust signals`
+6. `Score audit & generate 14 report files`
+
+Mark the active step `in_progress`, transition each completed step to `done` alongside a concise one-sentence status update of what was verified, and mark all steps `done` before delivering the final summary.
+
 ### 1. Run Deterministic Discovery, Scoring & Report Generation
 
-For local website projects, execute the self-contained audit script inside this skill directory:
+For local website projects, execute the self-contained audit script inside this skill directory (emits `[1/6]`–`[6/6]` step progress on `stderr` and machine-readable JSON on `stdout`; pass `--quiet` to suppress `stderr` progress):
 
 ```bash
 node ./scripts/run-audit.mjs --project <target-project-dir> --mode <mode>

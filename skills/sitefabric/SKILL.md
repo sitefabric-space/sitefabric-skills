@@ -21,6 +21,8 @@ Act as the primary coordinator for SiteFabric website operations. Discover avail
 
 ## Execution Workflow
 
+> **Live Progress UI**: When running multi-step operations (such as website audits), use the host agent's task checklist / live focus UI (e.g., `update_steps` + `update_focus`) to keep the user informed of each check as it runs.
+
 ### 1. Identify Target Website & Enforce Isolation
 
 1. Check the active working directory for `sitefabric.json` (`websiteKey`, `projectId`, `name`, `domain`), `package.json`, and frontend route directories (`app/`, `src/app/`, `pages/`, `src/pages/`).

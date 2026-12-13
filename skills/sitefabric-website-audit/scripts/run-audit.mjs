@@ -13,7 +13,8 @@ function parseArgs(argv) {
     outputRoot: undefined,
     compare: false,
     previousDir: undefined,
-    currentDir: undefined
+    currentDir: undefined,
+    quiet: false
   };
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -22,6 +23,7 @@ function parseArgs(argv) {
     else if (token === "--mode" && argv[i + 1]) args.mode = argv[++i];
     else if (token === "--timestamp" && argv[i + 1]) args.timestamp = argv[++i];
     else if (token === "--output-root" && argv[i + 1]) args.outputRoot = argv[++i];
+    else if (token === "--quiet") args.quiet = true;
     else if (token === "--compare") {
       args.compare = true;
       if (argv[i + 1] && !argv[i + 1].startsWith("--")) args.previousDir = argv[++i];
@@ -58,7 +60,14 @@ function main() {
     return;
   }
 
-  const discovery = discoverProject(args.project);
+  const logProgress = (step, total, label, detail) => {
+    if (args.quiet) return;
+    const suffix = detail ? ` (${detail})` : "";
+    process.stderr.write(`[${step}/${total}] ${label}${suffix}\n`);
+  };
+
+  const discovery = discoverProject(args.project, { onProgress: logProgress });
+  logProgress(6, 6, "Score audit & generate 14 report files", `mode=${args.mode}`);
   const result = generateAuditReport(discovery, {
     mode: args.mode,
     timestamp: args.timestamp,

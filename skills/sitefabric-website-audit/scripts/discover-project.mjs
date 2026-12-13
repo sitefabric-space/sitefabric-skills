@@ -285,17 +285,20 @@ function detectInPageCoverage(pages) {
   return covered;
 }
 
-export function discoverProject(projectDir) {
+export function discoverProject(projectDir, options = {}) {
+  const reportProgress = typeof options.onProgress === "function" ? options.onProgress : () => {};
   const absDir = path.resolve(projectDir);
   if (!fs.existsSync(absDir)) {
     throw new Error(`Target project directory does not exist: ${absDir}`);
   }
 
+  reportProgress(1, 6, "Detect target website & execution modes", path.basename(absDir));
   const registry = loadBusinessRegistry();
   const sitefabricConfig = readJsonSafe(path.join(absDir, "sitefabric.json"));
   const packageJson = readJsonSafe(path.join(absDir, "package.json"));
   const sitemapLocal = readJsonSafe(path.join(absDir, "sitemap.local.json"));
 
+  reportProgress(2, 6, "Inventory routes, metadata & redirects", "Scanning app/, pages/, and static HTML");
   const allFiles = walkFiles(absDir);
   const pages = [];
   const seenRoutes = new Set();
@@ -508,6 +511,13 @@ export function discoverProject(projectDir) {
 
   const detection = detectBusinessCategory(corpus, registry);
   const cat = detection.category;
+  reportProgress(3, 6, "Check essential & category pages", `category=${cat.id}, routes=${enrichedPages.length}`);
+  reportProgress(
+    4,
+    6,
+    "Check favicon, link previews & technical SEO",
+    `sitemap=${hasSitemap}, robots=${hasRobots}, favicon=${hasFavicon}, og=${hasOpenGraph}, ogImage=${hasOgImage}, twitter=${hasTwitterCard}`
+  );
 
   const businessName =
     sitefabricConfig?.name ||
@@ -595,6 +605,7 @@ export function discoverProject(projectDir) {
   );
 
   // Incomplete page analysis (including 14-point Contact Us checklist)
+  reportProgress(5, 6, "Check contact, conversion & trust signals", `Evaluating ${enrichedPages.length} route(s)`);
   const incompletePages = [];
   for (const page of enrichedPages) {
     const issues = [];
