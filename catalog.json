@@ -24,6 +24,24 @@
       ]
     },
     {
+      "name": "sitefabric-gdpr",
+      "invocation": "/sitefabric-gdpr",
+      "description": "GDPR privacy, cookie consent, tracker gating, and form compliance audit and implementation guide (/sitefabric-gdpr). Use when checking a website for GDPR readiness, cookie consent banners, third-party tracker gating (GA4, GTM, Meta Pixel), Privacy Policy data-subject rights (Articles 13/14), form privacy notices, or generating a traffic-light GDPR compliance report.",
+      "path": "skills/sitefabric-gdpr",
+      "entry": "skills/sitefabric-gdpr/SKILL.md",
+      "installCommand": "npx skills add sitefabric-space/sitefabric-skills --skill sitefabric-gdpr",
+      "executionModes": [
+        "standalone",
+        "mcp-optional",
+        "cli-optional"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/gdpr-checklist.md",
+        "scripts/run-gdpr-audit.mjs"
+      ]
+    },
+    {
       "name": "sitefabric-website-audit",
       "invocation": "/sitefabric-website-audit",
       "description": "Comprehensive website completeness audit (/sitefabric-website-audit) across 40+ business categories. Use when analyzing any business website for missing pages, page section completeness, content quality, SEO and local SEO readiness, conversion readiness, trust policies, deterministic scoring, 14-file report generation, or comparing historical audits. Works standalone without a SiteFabric account, with optional MCP and CLI enrichment.",

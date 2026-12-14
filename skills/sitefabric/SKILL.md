@@ -42,6 +42,7 @@ Detect available modes in priority order without blocking on optional integratio
 Inspect installed SiteFabric skills and optional third-party skills, then route using [Skill Routing Reference](./references/skill-routing.md):
 
 - **Website completeness, missing pages, content review, SEO readiness, conversion/trust audit, competitor gap, audit comparison, or implementation plan** → delegate to **`sitefabric-website-audit`** with the matching invocation mode (`full`, `quick`, `pages`, `content`, `seo`, `competitors`, `conversion`, `compare`, `plan`, or `<url>`).
+- **GDPR readiness, cookie consent banner, third-party tracker gating, Privacy Policy Articles 13/14, or form consent audit** → delegate to **`sitefabric-gdpr`** (`audit`, `cookies`, `forms`, `policies`, or `implement`).
 - **Direct CMS / SEO metadata / Forms / Leads inspection** (when MCP Mode B is connected) → use only verified read-only `sitefabric_*` MCP tools, and confirm with the user before any write operation (`sitefabric_upsert_page`, `sitefabric_update_seo_metadata`).
 - **Unimplemented / Roadmap Skills**: Never pretend a planned skill (such as `sitefabric-website-fix`, `sitefabric-local-seo`, or `sitefabric-deployment`) is installed. Explicitly inform the user which capability is not yet implemented as a standalone skill and offer what *is* currently possible (for example running `/sitefabric-website-audit` or using available MCP/CLI tools).
 

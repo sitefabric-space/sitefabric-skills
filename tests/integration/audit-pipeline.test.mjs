@@ -13,6 +13,7 @@ import { calculateScore, SCORE_CATEGORIES } from "../../skills/sitefabric-websit
 import { discoverProject } from "../../skills/sitefabric-website-audit/scripts/discover-project.mjs";
 import { generateAuditReport, REPORT_FILES } from "../../skills/sitefabric-website-audit/scripts/generate-report.mjs";
 import { compareAudits } from "../../skills/sitefabric-website-audit/scripts/compare-audits.mjs";
+import { runGdprAudit } from "../../skills/sitefabric-gdpr/scripts/run-gdpr-audit.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
@@ -25,6 +26,7 @@ test("1. SKILL.md frontmatter, naming conventions, and relative self-contained l
   const names = res.validated.map((s) => s.name);
   assert.ok(names.includes("sitefabric"));
   assert.ok(names.includes("sitefabric-website-audit"));
+  assert.ok(names.includes("sitefabric-gdpr"));
 });
 
 test("2. JSON files, 40-category registry, and JSON Schema validation", () => {
@@ -33,7 +35,7 @@ test("2. JSON files, 40-category registry, and JSON Schema validation", () => {
   assert.ok(res.categoryCount >= 40, `Expected >=40 categories, got ${res.categoryCount}`);
 
   const catalog = buildCatalog();
-  assert.equal(catalog.skills.length, 2);
+  assert.equal(catalog.skills.length, 3);
 });
 
 test("3. Business category discovery produces distinct requirements across all 5 fixtures", () => {
@@ -374,6 +376,58 @@ test("10. Nested legal routes, imported form components, SaaS roles, and traffic
     assert.ok(execMd.includes("## Detailed Check-by-Check Status"), "Expected detailed status table");
     assert.ok(execMd.includes("## Action Required"), "Expected Action Required section");
     assert.ok(execMd.includes("## Approval Requirements"), "Expected Approval Requirements section");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("11. sitefabric-gdpr audits trackers, cookie consent, privacy disclosures, and form notices", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-gdpr-test-"));
+  const riskySite = path.join(tmpDir, "risky-site");
+  const cleanSite = path.join(tmpDir, "clean-site");
+  const outRoot = path.join(tmpDir, "out");
+
+  try {
+    // Site with ungated Google Analytics and no Privacy Policy
+    fs.mkdirSync(path.join(riskySite, "app"), { recursive: true });
+    fs.writeFileSync(
+      path.join(riskySite, "app/layout.tsx"),
+      `export default function Layout({ children }) {
+        return <html><head><script src="https://www.googletagmanager.com/gtag/js?id=G-ABC123456"></script></head><body>{children}</body></html>;
+      }`,
+      "utf8"
+    );
+
+    const riskyRes = runGdprAudit(riskySite, { timestamp: "2026-12-14T14-00-01", outputRoot: outRoot, quiet: true });
+    assert.ok(riskyRes.detectedTrackers.length >= 1, "Expected GA/GTM tracker to be detected");
+    const riskyJson = JSON.parse(fs.readFileSync(path.join(riskyRes.reportDir, "gdpr-report.json"), "utf8"));
+    const riskyMd = fs.readFileSync(path.join(riskyRes.reportDir, "gdpr-report.md"), "utf8");
+    assert.ok(riskyJson.checks.some((c) => c.id === "SF-GDPR-TRACKER-GATING" && c.status === "FAIL"));
+    assert.ok(riskyJson.checks.some((c) => c.id === "SF-GDPR-COOKIE-CONSENT" && c.status === "FAIL"));
+    assert.ok(riskyMd.includes("🔴 FAIL") && riskyMd.includes("## Approval Requirements"));
+
+    // Site with Privacy Policy, Data Controller, GDPR rights, cookies disclosure, and form privacy notice
+    fs.mkdirSync(path.join(cleanSite, "app/legal/privacy"), { recursive: true });
+    fs.mkdirSync(path.join(cleanSite, "app/contact"), { recursive: true });
+    fs.writeFileSync(
+      path.join(cleanSite, "app/legal/privacy/page.tsx"),
+      `export default function Privacy() {
+        return <main><h1>Privacy Policy</h1><p>Data Controller: Example LLC (privacy@example.com). Cookies &amp; Session Storage. Your GDPR rights include access, erasure, and data retention details. Protected by TLS encryption.</p></main>;
+      }`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(cleanSite, "app/contact/page.tsx"),
+      `export default function Contact() {
+        return <main><form><input name="email" /><p>See our Privacy Policy.</p></form></main>;
+      }`,
+      "utf8"
+    );
+
+    const cleanRes = runGdprAudit(cleanSite, { timestamp: "2026-12-14T14-00-02", outputRoot: outRoot, quiet: true });
+    assert.equal(cleanRes.detectedTrackers.length, 0);
+    assert.ok(cleanRes.totalScore >= 90, `Expected clean GDPR score >= 90, got ${cleanRes.totalScore}`);
+    assert.ok(fs.existsSync(path.join(cleanRes.reportDir, "gdpr-report.md")));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
